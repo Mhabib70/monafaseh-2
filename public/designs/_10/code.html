@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="fa"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;700;800&amp;family=Outfit:wght@400;500;600;700&amp;family=Vazirmatn:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;font-family:'Vazirmatn',sans-serif;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-tertiary-container": "#f2fffb", "surface-container": "#eaefef", "on-surface": "#171d1d", "on-secondary": "#ffffff", "secondary-fixed-dim": "#ffb59e", "surface-variant": "#dee3e3", "primary": "#006572", "inverse-primary": "#77d4e5", "on-secondary-container": "#722104", "primary-fixed-dim": "#77d4e5", "surface-container-highest": "#dee3e3", "outline-variant": "#bdc8cb", "on-error": "#ffffff", "primary-fixed": "#9eefff", "on-error-container": "#93000a", "on-primary-container": "#f6fdff", "background": "#f5fafa", "tertiary-fixed": "#79f7e3", "surface-dim": "#d6dbdb", "primary-container": "#028090", "error-container": "#ffdad6", "on-tertiary-fixed": "#00201c", "surface-container-high": "#e4e9e9", "outline": "#6e797b", "secondary": "#9f4122", "secondary-container": "#fd8863", "on-primary-fixed-variant": "#004e59", "surface": "#f5fafa", "on-secondary-fixed-variant": "#7f2a0d", "tertiary-fixed-dim": "#59dbc7", "surface-container-low": "#eff5f5", "secondary-fixed": "#ffdbd0", "tertiary-container": "#008375", "surface-bright": "#f5fafa", "tertiary": "#00685c", "on-background": "#171d1d", "surface-tint": "#006876", "error": "#ba1a1a", "inverse-surface": "#2c3132", "inverse-on-surface": "#edf2f2", "on-tertiary": "#ffffff", "on-surface-variant": "#3e494b", "surface-container-lowest": "#ffffff", "on-secondary-fixed": "#3a0b00", "on-tertiary-fixed-variant": "#005047", "on-primary-fixed": "#001f24", "on-primary": "#ffffff" }, borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, spacing: { "space-xs": "0.25rem", "space-md": "1rem", "space-xl": "2.25rem", "gutter-mobile": "0.75rem", "gutter": "1rem", "space-lg": "1.5rem", "margin": "1.25rem", "margin-mobile": "1rem", "space-sm": "0.5rem" }, fontFamily: { "body-md": ["Outfit","Vazirmatn"], "body-sm": ["Outfit","Vazirmatn"], "headline-lg": ["Bricolage Grotesque","Vazirmatn"], "headline-md": ["Bricolage Grotesque","Vazirmatn"], "body-lg": ["Outfit","Vazirmatn"], "display-lg-mobile": ["Bricolage Grotesque","Vazirmatn"], "label-sm": ["Outfit","Vazirmatn"], "label-lg": ["Outfit","Vazirmatn"], "label-md": ["Outfit","Vazirmatn"], "display-lg": ["Bricolage Grotesque","Vazirmatn"], "headline-sm": ["Bricolage Grotesque","Vazirmatn"] }, fontSize: { "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }], "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }], "headline-lg": ["28px", { "lineHeight": "36px", "fontWeight": "700" }], "headline-md": ["22px", { "lineHeight": "30px", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }], "display-lg-mobile": ["30px", { "lineHeight": "38px", "fontWeight": "700" }], "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700" }], "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }], "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }], "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }] } } } }</script></head><body class="bg-background text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 inset-x-0 z-50 bg-surface/85 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(2,128,144,0.06)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><img alt="Monafaseh Quran App Icon" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPxnBIpSJN9WU9vBZ4OMKHVgilzUip__1zooaLIannn-m4oApbq1oGpPkhDNqvR0TOnomINlGBnY8pDwsSSqxANviov1nWk0NqENC8MApxscHap_BxqG01loZ4NjIgrrvWNv9BxxeLFJUNDj2tgqmcDBbS8E6HNdOrlJenRp9kASLwYlC-hbjAuM2VR2MXMRSITxJ389dVaVnmr1IHp8JBPeesf_SP89t0AoKfYjI"/><div class="flex flex-col"><div class="flex items-center gap-1.5"><span class="font-headline-sm text-headline-sm text-primary font-bold tracking-tight">منافسه</span><span class="px-1.5 py-0.5 rounded-full bg-secondary-container/20 text-secondary text-[10px] font-bold">قرآنی</span></div><span class="font-label-sm text-label-sm text-on-surface-variant font-medium">سامانه داوری هوشمند مسابقات</span></div></div><div class="flex items-center gap-2"><button aria-label="اعلان‌ها" class="relative w-11 h-11 rounded-full flex items-center justify-center bg-surface-container-low text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-secondary ring-2 ring-surface"></span></button><button aria-label="پروفایل من" class="w-11 h-11 p-0.5 rounded-full ring-2 ring-primary/25 flex items-center justify-center"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDdOJsCDZ56ovABH23kLUyLVlmBZxPTNr9jGlU8eJzOWUVLRCR_QQsiDNVhf1LpYO4-K-XytUlUHtbB4fD9BcH0WkfFeRwy7FmXuPJQA1a5-7sXJlW4dCV5R_vEgD4fdYRTPxwKcju-PSCs_1vFAD7CQ8i3_BWA41S6WptIweN_H33PWGKbMMl4KmCVOgWEUr7xV5jzk9oR9qZH6CL9P7i43MkYk1J3TsFgTmN4_4"/></button></div></div></header><main class="flex flex-col relative w-full pt-16 pb-32 bg-background min-h-screen"><div class="flex flex-col w-full px-margin-mobile py-space-sm space-y-4 select-none" dir="rtl">
+<!-- ۱. بخش هدر مشخصات تلاوت و داوری رسمی -->
+<div class="flex flex-col w-full space-y-2.5 pt-1">
+<div class="flex items-center justify-between w-full">
+<button aria-label="بازگشت" class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-primary active:scale-95 transition-transform shadow-[0_2px_8px_rgba(2,128,144,0.06)]" type="button">
+<span class="material-symbols-outlined text-[22px]">arrow_forward</span>
+</button>
+<div class="flex flex-col items-center">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-extrabold">کارنامه جامع و تحلیل هوشمند تلاوت</span>
+</div>
+<div class="flex items-center gap-1 mt-0.5">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-tertiary font-bold">داوری رسمی تأیید شده مسابقات اوقاف</span>
+</div>
+</div>
+<button aria-label="تنظیمات و گزینه‌ها" class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-primary active:scale-95 transition-transform shadow-[0_2px_8px_rgba(2,128,144,0.06)]" type="button">
+<span class="material-symbols-outlined text-[22px]">more_vert</span>
+</button>
+</div>
+<!-- متادیتا و هیئت داوری + دکمه‌های اکشن سریع PDF و اشتراک -->
+<div class="rounded-DEFAULT bg-surface-container-lowest p-3 shadow-[0_4px_16px_rgba(2,128,144,0.05)] border border-surface-container-high/60 flex flex-col gap-2.5">
+<div class="flex items-start justify-between gap-2">
+<div class="flex flex-col space-y-1">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary text-[18px]">menu_book</span>
+<span class="font-body-md text-body-md font-bold text-on-surface">سوره مبارکه فاطر (آیات ۱۵ الی ۱۸)</span>
+</div>
+<div class="flex flex-wrap items-center gap-2 text-on-surface-variant text-[11px]">
+<span class="flex items-center gap-1 font-medium bg-surface-container-low px-2 py-0.5 rounded-md">
+<span class="material-symbols-outlined text-[14px] text-primary">person</span>
+            داور بین‌المللی: استاد حاج حمیدرضا رضایی
+          </span>
+<span class="flex items-center gap-1 font-medium bg-primary-fixed/30 text-primary px-2 py-0.5 rounded-md">
+<span class="material-symbols-outlined text-[14px]">psychology</span>
+            دستیار صوتی Tajweed AI
+          </span>
+</div>
+</div>
+<span class="px-2 py-1 rounded-full bg-tertiary-fixed/30 text-tertiary text-[11px] font-bold shrink-0 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+        مهر دیجیتال
+      </span>
+</div>
+<!-- اکشن‌های سریع: دانلود PDF و اشتراک‌گذاری -->
+<div class="flex items-center gap-2 pt-1 border-t border-surface-container">
+<button class="flex-1 py-1.5 px-3 rounded-full bg-primary/10 hover:bg-primary/20 text-primary text-[12px] font-bold flex items-center justify-center gap-1.5 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">picture_as_pdf</span>
+<span>خروجی رسمی PDF (با مهر)</span>
+</button>
+<button class="py-1.5 px-3 rounded-full bg-surface-container-low text-on-surface-variant hover:text-primary text-[12px] font-medium flex items-center justify-center gap-1.5 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">share</span>
+<span>اشتراک با استاد</span>
+</button>
+</div>
+</div>
+</div>
+<!-- ۲. تب‌های ۵ گانه تعاملی داوری بین‌المللی (اوقاف و مالزی) -->
+<div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar w-full">
+<button class="px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label-md text-label-md shadow-[0_4px_12px_rgba(0,101,114,0.25)] flex items-center gap-1.5 shrink-0 transition-transform active:scale-95" type="button">
+<span class="material-symbols-outlined text-[16px]">insights</span>
+<span>نمای کلی و خلاصه</span>
+</button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-surface-container-high text-on-surface font-label-md text-label-md hover:text-primary flex items-center gap-1.5 shrink-0 transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-[16px] text-tertiary">spellcheck</span>
+<span>تجوید و مخارج (۳۵)</span>
+</button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-surface-container-high text-on-surface font-label-md text-label-md hover:text-primary flex items-center gap-1.5 shrink-0 transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-[16px] text-secondary">graphic_eq</span>
+<span>صوت و نفس (۲۰)</span>
+</button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-surface-container-high text-on-surface font-label-md text-label-md hover:text-primary flex items-center gap-1.5 shrink-0 transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary">piano</span>
+<span>لحن و مقامات (۳۵)</span>
+</button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-surface-container-high text-on-surface font-label-md text-label-md hover:text-primary flex items-center gap-1.5 shrink-0 transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">pan_tool</span>
+<span>وقف و ابتدا (۱۰)</span>
+</button>
+</div>
+<!-- ۳. کارت شاخص کلی و مدال سطح مهارت (Hero Score Meter) -->
+<div class="relative w-full rounded-lg bg-surface-container-lowest p-space-md flex flex-col items-center justify-center shadow-[0_12px_32px_-6px_rgba(2,128,144,0.1),0_2px_0_0_rgba(255,255,255,0.9)] overflow-hidden border border-surface-container">
+<div class="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-tertiary-fixed-dim/25 blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-10 -left-10 w-44 h-44 rounded-full bg-primary-fixed-dim/30 blur-3xl pointer-events-none"></div>
+<!-- Circular Gauge 88.5/100 -->
+<div class="relative w-48 h-48 flex items-center justify-center my-1">
+<svg class="w-full h-full -rotate-90 transform" viewbox="0 0 100 100">
+<circle cx="50" cy="50" fill="none" r="41" stroke="#eaefef" stroke-linecap="round" stroke-width="8"></circle>
+<!-- 88.5% fill: dasharray 257.6, dashoffset 29.6 -->
+<circle class="transition-all duration-1000 ease-out" cx="50" cy="50" fill="none" r="41" stroke="#008375" stroke-dasharray="257.6" stroke-dashoffset="29.6" stroke-linecap="round" stroke-width="8.5"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center p-3">
+<div class="w-11 h-11 rounded-full bg-gradient-to-tr from-primary-container to-tertiary-fixed flex items-center justify-center shadow-[0_6px_14px_rgba(0,104,92,0.3)] mb-1">
+<span class="material-symbols-outlined text-on-primary text-[22px]">military_tech</span>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="font-display-lg text-[34px] leading-tight text-on-surface font-extrabold tracking-tight">۸۸.۵</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">/ ۱۰۰</span>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary font-bold">نمره کل کارنامه رسمی</span>
+</div>
+</div>
+<!-- بج افتخار و مقایسه کشوری -->
+<div class="flex flex-col items-center gap-2 mt-1 w-full max-w-sm">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-tertiary-fixed/30 border border-tertiary/20 text-tertiary shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-tertiary" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="font-label-md text-label-md font-bold">سطح: ممتاز (حائز رتبه برتر استانی)</span>
+</div>
+<div class="w-full flex items-center justify-between text-xs px-3 py-2 rounded-DEFAULT bg-surface-container-low/70">
+<span class="flex items-center gap-1.5 text-on-surface font-medium">
+<span class="material-symbols-outlined text-tertiary text-[16px]">trending_up</span>
+        ۱۴٪ بالاتر از میانگین شرکت‌کنندگان جام رمضان
+      </span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container/20 text-secondary font-bold text-[11px]">
+        رتبه ۴۳ کشوری
+      </span>
+</div>
+<!-- بج واجد شرایط مسابقات قهرمانان -->
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-gradient-to-r from-tertiary-container/15 to-primary-container/15 border border-tertiary/30 text-primary text-xs font-bold w-full justify-center shadow-inner">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary animate-ping"></span>
+<span>🏆 واجد شرایط شرکت در لیگ قهرمانان قرآن کریم</span>
+</div>
+</div>
+</div>
+<!-- ۴. کاربرگ رسمی ۴ شاخه داوری (تجوید ۳۵، صوت ۲۰، لحن ۳۵، وقف ۱۰) -->
+<div class="flex flex-col space-y-2.5">
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[20px]">fact_check</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">تفکیک نمرات چهارگانه داوری بین‌المللی</span>
+</div>
+<span class="font-label-sm text-[11px] text-on-surface-variant font-medium">مجموع ۱۰۰ نمره</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+<!-- شاخه ۱: تجوید و فصاحت -->
+<div class="rounded-DEFAULT bg-surface-container-lowest p-3.5 shadow-sm border border-surface-container flex flex-col space-y-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-9 h-9 rounded-full bg-primary-fixed/40 text-primary flex items-center justify-center font-bold">
+<span class="material-symbols-outlined text-[18px]">spellcheck</span>
+</div>
+<div>
+<div class="font-headline-sm text-[15px] font-bold text-on-surface">تجوید و فصاحت ادای کلمات</div>
+<div class="text-[11px] text-on-surface-variant">سهم شاخه: ۳۵ نمره داوری</div>
+</div>
+</div>
+<div class="text-left">
+<span class="font-display-lg text-lg font-bold text-primary">۳۲</span>
+<span class="text-xs text-on-surface-variant">/ ۳۵</span>
+<div class="text-[10px] text-tertiary font-bold">۹۱٪ تحقق</div>
+</div>
+</div>
+<!-- نوار پیشرفت -->
+<div class="w-full bg-surface-container-high rounded-full h-2 overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 91%"></div>
+</div>
+<!-- نکات ثبت شده داور -->
+<div class="bg-surface-container-low/60 rounded-md p-2 text-xs text-on-surface-variant space-y-1">
+<div class="flex items-center gap-1 text-tertiary font-medium">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+<span>نکته مثبت: رعایت دقیق زمان غنه در اخفاء نون ساکنه</span>
+</div>
+<div class="flex items-center gap-1 text-secondary font-medium">
+<span class="material-symbols-outlined text-[14px]">info</span>
+<span>تذکر داور: دقت ویژه به تفخیم حرف راء در عبارت «الْفُقَرَاءُ»</span>
+</div>
+</div>
+</div>
+<!-- شاخه ۲: صوت و توانمندی حنجره -->
+<div class="rounded-DEFAULT bg-surface-container-lowest p-3.5 shadow-sm border border-surface-container flex flex-col space-y-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-9 h-9 rounded-full bg-tertiary-fixed-dim/30 text-tertiary flex items-center justify-center font-bold">
+<span class="material-symbols-outlined text-[18px]">air</span>
+</div>
+<div>
+<div class="font-headline-sm text-[15px] font-bold text-on-surface">صوت و توانمندی حنجره</div>
+<div class="text-[11px] text-on-surface-variant">سهم شاخه: ۲۰ نمره داوری</div>
+</div>
+</div>
+<div class="text-left">
+<span class="font-display-lg text-lg font-bold text-tertiary">۱۸</span>
+<span class="text-xs text-on-surface-variant">/ ۲۰</span>
+<div class="text-[10px] text-tertiary font-bold">۹۰٪ تحقق</div>
+</div>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-2 overflow-hidden">
+<div class="bg-tertiary h-full rounded-full" style="width: 90%"></div>
+</div>
+<div class="bg-surface-container-low/60 rounded-md p-2 text-xs text-on-surface-variant space-y-1">
+<div class="flex items-center justify-between">
+<span class="text-on-surface font-medium">طول نفس ثبت‌شده:</span>
+<span class="font-bold text-tertiary">۲۸ ثانیه (بسیار مطلوب)</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface font-medium">طنین و شفافیت فرکانسی:</span>
+<span class="font-medium text-on-surface-variant">شفاف بدون گرفتگی (۴۴۰Hz)</span>
+</div>
+</div>
+</div>
+<!-- شاخه ۳: لحن و مقامات قرآنی -->
+<div class="rounded-DEFAULT bg-surface-container-lowest p-3.5 shadow-sm border border-surface-container flex flex-col space-y-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-9 h-9 rounded-full bg-secondary-container/25 text-secondary flex items-center justify-center font-bold">
+<span class="material-symbols-outlined text-[18px]">waves</span>
+</div>
+<div>
+<div class="font-headline-sm text-[15px] font-bold text-on-surface">لحن، مقامات و نغمات قرآنی</div>
+<div class="text-[11px] text-on-surface-variant">سهم شاخه: ۳۵ نمره داوری</div>
+</div>
+</div>
+<div class="text-left">
+<span class="font-display-lg text-lg font-bold text-secondary">۳۰.۵</span>
+<span class="text-xs text-on-surface-variant">/ ۳۵</span>
+<div class="text-[10px] text-secondary font-bold">۸۷٪ تحقق</div>
+</div>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-2 overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 87%"></div>
+</div>
+<div class="bg-surface-container-low/60 rounded-md p-2 text-xs text-on-surface-variant space-y-1">
+<div class="flex items-center justify-between">
+<span>نغمات اجراشده:</span>
+<span class="font-bold text-primary">مقام بیات و صبا (انتقال روان)</span>
+</div>
+<div class="flex items-center gap-1 text-secondary font-medium">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+<span>تذکر: لغزش جزئی نیم‌پرده در صعود به پرده اوج مقام رست</span>
+</div>
+</div>
+</div>
+<!-- شاخه ۴: وقف و ابتدا -->
+<div class="rounded-DEFAULT bg-surface-container-lowest p-3.5 shadow-sm border border-surface-container flex flex-col space-y-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-9 h-9 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center font-bold">
+<span class="material-symbols-outlined text-[18px]">stop_circle</span>
+</div>
+<div>
+<div class="font-headline-sm text-[15px] font-bold text-on-surface">وقف و ابتدا و سلامت معنایی</div>
+<div class="text-[11px] text-on-surface-variant">سهم شاخه: ۱۰ نمره داوری</div>
+</div>
+</div>
+<div class="text-left">
+<span class="font-display-lg text-lg font-bold text-on-surface">۸.۰</span>
+<span class="text-xs text-on-surface-variant">/ ۱۰</span>
+<div class="text-[10px] text-primary font-bold">۸۰٪ تحقق</div>
+</div>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-2 overflow-hidden">
+<div class="bg-primary-container h-full rounded-full" style="width: 80%"></div>
+</div>
+<div class="bg-surface-container-low/60 rounded-md p-2 text-xs text-on-surface-variant space-y-1">
+<div class="flex items-center gap-1 text-tertiary font-medium">
+<span class="material-symbols-outlined text-[14px]">check</span>
+<span>وقف بسیار بجا و تام بر عبارت «الْغَنِیُّ الْحَمِیدُ»</span>
+</div>
+<div class="flex items-center justify-between text-[11px]">
+<span>حفظ سلامت کلام و عدم تقطیع لفظی: کاملاً مطلوب</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ۵. پلیر صوتی تعاملی با موج صوتی و نشانگرهای زمانی داوری لحظه‌ای -->
+<div class="rounded-lg bg-surface-container-lowest p-space-md shadow-[0_8px_24px_-4px_rgba(2,128,144,0.08)] border border-surface-container flex flex-col space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">waveform</span>
+</div>
+<div>
+<div class="font-headline-sm text-sm font-bold text-on-surface">پخش صوت ارزیابی‌شده تلاوت</div>
+<div class="text-[11px] text-on-surface-variant">همراه با علامت‌گذاری لحظه‌ای خطاها و امتیازات داور</div>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container text-xs font-mono font-bold text-on-surface">۰۱:۴۵</span>
+</div>
+<!-- امواج تعاملی صوتی شبیه‌سازی‌شده با مارکرهای زمانی -->
+<div class="relative bg-surface-container-low rounded-DEFAULT p-3 pt-6 pb-2 overflow-hidden">
+<!-- نشانگرهای بالای موج -->
+<div class="absolute top-1 left-0 right-0 flex justify-between px-4 text-[10px] pointer-events-none">
+<span class="text-tertiary font-bold flex items-center gap-0.5">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> تحسین بیات (۰۰:۲۴)
+      </span>
+<span class="text-secondary font-bold flex items-center gap-0.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> مد عارض (۰۱:۰۵)
+      </span>
+<span class="text-primary font-bold flex items-center gap-0.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> قلقله کبری (۰۱:۳۰)
+      </span>
+</div>
+<!-- Waveform Bars -->
+<div class="flex items-center justify-between gap-1 h-12 pt-2 px-1">
+<div class="w-1.5 bg-primary rounded-full h-4"></div>
+<div class="w-1.5 bg-primary rounded-full h-8"></div>
+<div class="w-1.5 bg-primary rounded-full h-10"></div>
+<!-- Marker 1: 00:24 (Green) -->
+<div class="w-2 bg-tertiary rounded-full h-12 ring-2 ring-tertiary-fixed shadow-[0_0_8px_rgba(0,131,117,0.5)]"></div>
+<div class="w-1.5 bg-primary rounded-full h-6"></div>
+<div class="w-1.5 bg-primary rounded-full h-9"></div>
+<div class="w-1.5 bg-primary rounded-full h-11"></div>
+<div class="w-1.5 bg-primary/70 rounded-full h-5"></div>
+<div class="w-1.5 bg-primary/60 rounded-full h-7"></div>
+<!-- Marker 2: 01:05 (Yellow / Warning) -->
+<div class="w-2 bg-secondary-container rounded-full h-12 ring-2 ring-secondary shadow-[0_0_8px_rgba(253,136,99,0.5)]"></div>
+<div class="w-1.5 bg-surface-variant rounded-full h-8"></div>
+<div class="w-1.5 bg-surface-variant rounded-full h-6"></div>
+<div class="w-1.5 bg-surface-variant rounded-full h-10"></div>
+<!-- Marker 3: 01:30 (Blue / High quality) -->
+<div class="w-2 bg-primary-container rounded-full h-12 ring-2 ring-primary shadow-[0_0_8px_rgba(2,128,144,0.5)]"></div>
+<div class="w-1.5 bg-surface-variant rounded-full h-5"></div>
+<div class="w-1.5 bg-surface-variant rounded-full h-7"></div>
+<div class="w-1.5 bg-surface-variant rounded-full h-3"></div>
+</div>
+<!-- خط پیشرفت زمان -->
+<div class="flex justify-between text-[10px] text-on-surface-variant mt-2 font-mono">
+<span>۰۰:۴۲</span>
+<span>۰۱:۴۵</span>
+</div>
+</div>
+<!-- کنترل‌های تعاملی پلیر -->
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-1">
+<button class="px-2 py-1 rounded bg-surface-container text-xs font-bold text-primary hover:bg-primary-fixed/30 transition-colors">1x</button>
+<button class="px-2 py-1 rounded bg-surface-container-low text-xs text-on-surface-variant hover:text-primary transition-colors">1.25x</button>
+<button class="px-2 py-1 rounded bg-surface-container-low text-xs text-on-surface-variant hover:text-primary transition-colors">0.75x</button>
+</div>
+<div class="flex items-center gap-3">
+<button aria-label="۵ ثانیه عقب" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[20px]">replay_5</span>
+</button>
+<button aria-label="پخش صوت" class="w-11 h-11 rounded-full bg-primary text-on-primary shadow-[0_4px_12px_rgba(0,101,114,0.3)] flex items-center justify-center active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<button aria-label="۵ ثانیه جلو" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[20px]">forward_5</span>
+</button>
+</div>
+<button class="text-xs text-tertiary font-bold flex items-center gap-1 hover:underline">
+<span class="material-symbols-outlined text-[16px]">bookmark</span>
+<span>فهرست نشانگرها</span>
+</button>
+</div>
+</div>
+<!-- ۶. بازخورد صوتی و توصیه راهبردی مکتوب داور ارشد -->
+<div class="rounded-lg bg-surface-container-lowest p-space-md shadow-sm border border-surface-container space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/20 shrink-0">
+<img alt="استاد حمیدرضا رضایی" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDdOJsCDZ56ovABH23kLUyLVlmBZxPTNr9jGlU8eJzOWUVLRCR_QQsiDNVhf1LpYO4-K-XytUlUHtbB4fD9BcH0WkfFeRwy7FmXuPJQA1a5-7sXJlW4dCV5R_vEgD4fdYRTPxwKcju-PSCs_1vFAD7CQ8i3_BWA41S6WptIweN_H33PWGKbMMl4KmCVOgWEUr7xV5jzk9oR9qZH6CL9P7i43MkYk1J3TsFgTmN4_4"/>
+</div>
+<div>
+<div class="font-headline-sm text-sm font-bold text-on-surface">بازخورد و تحلیل صوتی استاد رضایی</div>
+<div class="text-[11px] text-tertiary font-medium">داور بین‌المللی مسابقات قرآن کریم</div>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-primary/10 text-primary text-[10px] font-bold">صوت داور</span>
+</div>
+<!-- نوار پخش وویس داور -->
+<div class="flex items-center gap-2.5 p-2 rounded-DEFAULT bg-surface-container-low border border-surface-container">
+<button aria-label="پخش وویس داور" class="w-9 h-9 rounded-full bg-secondary text-on-secondary flex items-center justify-center shrink-0 shadow-sm active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<div class="flex flex-col flex-1">
+<div class="flex items-center justify-between text-xs">
+<span class="font-medium text-on-surface">توضیح صوتی در خصوص اوج‌گیری مقام بیات</span>
+<span class="font-mono text-[11px] text-on-surface-variant">۰۰:۳۵</span>
+</div>
+<div class="w-full bg-surface-variant rounded-full h-1.5 mt-1 overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 40%"></div>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">volume_up</span>
+</div>
+<!-- توصیه راهبردی مکتوب برای جلسه بعد -->
+<div class="rounded-DEFAULT bg-tertiary-container/10 p-3 border-r-4 border-tertiary text-xs leading-relaxed space-y-1">
+<div class="flex items-center gap-1 font-bold text-tertiary">
+<span class="material-symbols-outlined text-[16px]">tips_and_updates</span>
+<span>توصیه راهبردی برای صعود به مرحله نهایی:</span>
+</div>
+<p class="text-on-surface-variant">
+      «قاری عزیز، در آیات پایانی سوره فاطر تحریرهای بسیار جذابی در مقام بیات اجرا کردید. برای جلسه آینده، روی تقویت تحریرهای ربع‌پرده در پرده اوج تمرکز نمایید و تمرینات تنفس دیافراگمی را روزانه ۵ دقیقه پیش از قرائت مداومت کنید تا نفس به بالای ۳۲ ثانیه برسد.»
+    </p>
+</div>
+</div>
+<!-- ۷. نمودار رادار چندبعدی مقایسه مهارت‌ها و نمودار رشد هفتگی -->
+<div class="rounded-lg bg-surface-container-lowest p-space-md shadow-sm border border-surface-container flex flex-col space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">تحلیل چندبعدی مهارت‌های قاری</span>
+<span class="font-body-sm text-body-sm text-tertiary flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[16px]">arrow_upward</span>
+        ۲.۵+ نمره ارتقای شاخص تجوید نسبت به کارنامه گذشته
+      </span>
+</div>
+<div class="px-2 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">
+      هفته جاری
+    </div>
+</div>
+<!-- میله‌های وضعیت ۶ شایستگی قرآنی -->
+<div class="grid grid-cols-2 gap-2.5 pt-1 text-xs">
+<div class="p-2 rounded-DEFAULT bg-surface-container-low/60 space-y-1">
+<div class="flex justify-between text-on-surface">
+<span>ادای حروف حلقوی (ع، ح):</span>
+<span class="font-bold text-primary">۹۶٪</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 96%"></div>
+</div>
+</div>
+<div class="p-2 rounded-DEFAULT bg-surface-container-low/60 space-y-1">
+<div class="flex justify-between text-on-surface">
+<span>انعطاف صوتی و تحریر:</span>
+<span class="font-bold text-secondary">۸۵٪</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full" style="width: 85%"></div>
+</div>
+</div>
+<div class="p-2 rounded-DEFAULT bg-surface-container-low/60 space-y-1">
+<div class="flex justify-between text-on-surface">
+<span>طنین و مساحت صوتی:</span>
+<span class="font-bold text-tertiary">۹۲٪</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-tertiary h-full" style="width: 92%"></div>
+</div>
+</div>
+<div class="p-2 rounded-DEFAULT bg-surface-container-low/60 space-y-1">
+<div class="flex justify-between text-on-surface">
+<span>فصاحت و قرائت عاصم:</span>
+<span class="font-bold text-primary">۸۹٪</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 89%"></div>
+</div>
+</div>
+<div class="p-2 rounded-DEFAULT bg-surface-container-low/60 space-y-1">
+<div class="flex justify-between text-on-surface">
+<span>کنترل استرس و ضربان:</span>
+<span class="font-bold text-tertiary">۹۴٪</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-tertiary h-full" style="width: 94%"></div>
+</div>
+</div>
+<div class="p-2 rounded-DEFAULT bg-surface-container-low/60 space-y-1">
+<div class="flex justify-between text-on-surface">
+<span>تطبیق نغمه با معنا:</span>
+<span class="font-bold text-primary">۸۲٪</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 82%"></div>
+</div>
+</div>
+</div>
+<!-- نوار پیشرفت رشد نسبت به ارزیابی قبلی -->
+<div class="flex items-center justify-between p-2.5 rounded-DEFAULT bg-surface-container-low text-xs border border-surface-container">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">military_tech</span>
+<span class="font-medium text-on-surface">پیشرفت در رنکینگ استانی: صعود ۱۲ پله‌ای به رده ۳۴</span>
+</div>
+<span class="font-bold text-primary">مشاهده تابلوی امتیازات &gt;</span>
+</div>
+</div>
+<!-- ۸. اقدامات تکمیلی و گام بعدی قاری (Next Steps CTA) -->
+<div class="flex flex-col gap-2 pt-1 pb-2">
+<!-- دکمه برجسته کلیمورفیک رزرو جلسه رفع اشکال -->
+<button class="w-full py-3.5 px-4 rounded-full bg-gradient-to-r from-secondary-container to-secondary text-on-secondary font-headline-sm text-sm font-bold shadow-[0_5px_0_0_#722104,0_10px_20px_rgba(159,65,34,0.35)] active:translate-y-1 active:shadow-[0_1px_0_0_#722104] transition-all flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[20px]">event_available</span>
+<span>رزرو جلسه اختصاصی رفع اشکال با استاد رضایی (۲۰٪ تخفیف)</span>
+</button>
+<!-- دکمه ارسال مجدد تلاوت تصحیح شده -->
+<button class="w-full py-3 rounded-full bg-surface-container-lowest border-2 border-primary text-primary font-label-lg text-label-lg font-bold shadow-[0_3px_0_0_#006572] hover:bg-primary-fixed/20 active:translate-y-0.5 active:shadow-none transition-all flex items-center justify-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[20px]">mic</span>
+<span>ضبط و ارسال مجدد تلاوت تصحیح‌شده برای ارزیابی مجدد</span>
+</button>
+<!-- لینک سریع لیدربورد مسابقات -->
+<a class="text-center text-xs font-bold text-on-surface-variant hover:text-primary py-1 flex items-center justify-center gap-1" href="#">
+<span class="material-symbols-outlined text-[16px]">leaderboard</span>
+<span>مشاهده جایگاه در لیدربورد زنده مسابقات کشوری</span>
+</a>
+</div>
+</div></main><div class="fixed bottom-0 inset-x-0 z-50 pointer-events-none pb-safe px-margin"><nav class="pointer-events-auto mb-3 max-w-md mx-auto rounded-xl bg-surface/90 backdrop-blur-2xl px-2 py-2 shadow-[0_12px_32px_-4px_rgba(2,128,144,0.18),0_2px_0_0_rgba(255,255,255,0.9)]" data-active-classes="text-primary font-bold"><div class="flex items-center justify-between relative"><a class="flex flex-col items-center justify-center flex-1 py-1 text-on-surface-variant hover:text-primary transition-all duration-200 group" data-path="home-dashboard" href="#"><div class="w-10 h-10 rounded-full flex items-center justify-center transition-transform group-hover:scale-105"><span class="material-symbols-outlined text-[24px]">home</span></div><span class="font-label-md text-label-md mt-0.5">خانه</span></a><a class="flex flex-col items-center justify-center flex-1 py-1 text-on-surface-variant hover:text-primary transition-all duration-200 group" data-path="competitions-hub" href="#"><div class="w-10 h-10 rounded-full flex items-center justify-center transition-transform group-hover:scale-105"><span class="material-symbols-outlined text-[24px]">social_leaderboard</span></div><span class="font-label-md text-label-md mt-0.5">مسابقات</span></a><div class="flex-1 flex flex-col items-center justify-center -mt-6"><a class="flex flex-col items-center group" data-path="learn-courses" href="#"><div class="w-14 h-14 rounded-full bg-gradient-to-br from-primary-container to-primary text-on-primary shadow-[0_6px_0_0_#004e59,0_10px_20px_rgba(2,128,144,0.35)] flex items-center justify-center transition-all active:translate-y-1 active:shadow-[0_2px_0_0_#004e59]"><span class="material-symbols-outlined text-[28px]">menu_book</span></div><span class="font-label-md text-label-md mt-1 text-primary font-bold">آموزش</span></a></div><a class="flex flex-col items-center justify-center flex-1 py-1 text-on-surface-variant hover:text-primary transition-all duration-200 group" data-path="mentors-directory" href="#"><div class="w-10 h-10 rounded-full flex items-center justify-center transition-transform group-hover:scale-105"><span class="material-symbols-outlined text-[24px]">school</span></div><span class="font-label-md text-label-md mt-0.5">اساتید</span></a><a aria-current="page" class="flex flex-col items-center justify-center flex-1 py-1 transition-all duration-200 group text-primary font-bold" data-path="user-profile" href="#"><div class="w-10 h-10 rounded-full flex items-center justify-center transition-transform group-hover:scale-105"><span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">military_tech</span></div><span class="font-label-md text-label-md mt-0.5">کارنامه من</span></a></div></nav></div></body></html>

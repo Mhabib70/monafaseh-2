@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+    }
+  </style>
+</head>
+<body>
+<!-- STITCH_THREEJS_START:ANIMATION_42 class="fixed inset-0 w-full h-full bg-transparent" -->
+<div class="fixed inset-0 w-full h-full bg-transparent" style="display:block;">
+<script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
+<div id="threejs-container-ANIMATION_42" style="width:100%;height:100%"></div>
+<script>
+(function() {
+  const container = document.getElementById('threejs-container-ANIMATION_42');
+  const devicePixelRatio = window.devicePixelRatio || 1;
+  # کدهای جامع JSX/React صفحات اصلی سامانه منافسه (Monafaseh)
+
+این سند شامل کدهای کامل، ماژولار و آماده‌ی اجرای سه بخش کلیدی پلتفرم منافسه (داشبورد اصلی، استودیوی ارسال و ضبط تلاوت، و صفحه پروفایل و افتخارات قاری) است که بر اساس استک **Next.js / React** و **Tailwind CSS** با آیکون‌های `lucide-react` و زبان بصری کلیمورفیک آماده شده است.
+
+---
+
+## ۱. کد صفحه «داشبورد و آموزش قرآن» (Dashboard)
+**مسیر فایل در پروژه:** `pages/dashboard/index.tsx` یا `app/dashboard/page.tsx`
+
+```tsx
+'use client';
+
+import React, { useState } from 'react';
+import Link from 'next/link';
+import {
+  Flame,
+  Trophy,
+  Mic,
+  GraduationCap,
+  Sparkles,
+  BookOpen,
+  Calendar,
+  CheckCircle2,
+  ChevronLeft,
+  Play,
+  Volume2,
+  Award,
+  Bell,
+  Search,
+  ArrowUpRight
+} from 'lucide-react';
+
+export default function DashboardPage() {
+  const [streakDays, setStreakDays] = useState<number>(7);
+
+  // آمار روزانه کاربر
+  const userStats = {
+    name: 'حسین مهدوی',
+    level: 'سطح ۱۸ (قاری ممتاز)',
+    points: ۲۴۵۰,
+    weeklyRank: ۱۲,
+  };
+
+  // روزهای استریک هفته
+  const weekDays = [
+    { day: 'ش', done: true },
+    { day: 'ی', done: true },
+    { day: 'د', done: true },
+    { day: 'س', done: true },
+    { day: 'چ', done: true },
+    { day: 'پ', done: true },
+    { day: 'ج', done: true, today: true },
+  ];
+
+  return (
+    <div className="min-h-screen bg-[#F5FAFA] text-slate-800 font-sans pb-24 antialiased" dir="rtl">
+      
+      {/* هدر بالای داشبورد */}
+      <header className="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-100 px-4 py-3 shadow-sm flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-[#028090] to-teal-400 p-0.5 shadow-md">
+            <div className="w-full h-full rounded-full bg-teal-800 text-white flex items-center justify-center font-bold text-xs">
+              مهدوی
+            </div>
+          </div>
+          <div>
+            <h1 className="text-sm font-black text-slate-900">سلام، {userStats.name}</h1>
+            <p className="text-[11px] text-slate-500 font-medium">{userStats.level}</p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2">
+          {/* نشان استریک تمرین */}
+          <div className="flex items-center gap-1 bg-amber-50 text-amber-700 px-2.5 py-1 rounded-full border border-amber-100 text-xs font-black shadow-xs">
+            <Flame size={15} className="text-amber-500 fill-amber-500" />
+            <span>{streakDays} روز</span>
+          </div>
+
+          <button className="w-9 h-9 rounded-full bg-slate-50 flex items-center justify-center text-slate-600 hover:bg-slate-100 transition-colors">
+            <Bell size={18} />
+          </button>
+        </div>
+      </header>
+
+      <main className="max-w-md mx-auto px-4 pt-3 space-y-4">
+        
+        {/* بنر اصلی مسابقه فعال (جام رمضان منافسه) */}
+        <section className="bg-gradient-to-br from-[#015B66] via-[#028090] to-[#00A896] rounded-3xl p-4 text-white shadow-[0_10px_25px_rgba(2,128,144,0.25)] relative overflow-hidden">
+          <div className="relative z-10 space-y-2">
+            <div className="flex items-center gap-2">
+              <span className="bg-white/20 backdrop-blur-sm text-[10px] font-bold px-2 py-0.5 rounded-full border border-white/20">
+                🏆 مرحله حذفی کشوری
+              </span>
+              <span className="text-xs text-teal-100 font-medium">مهلت ارسال: ۲ روز</span>
+            </div>
+            <h2 className="text-base font-black leading-snug">
+              جام بزرگ رمضان منافسه (تلاوت سوره ابراهیم)
+            </h2>
+            <p className="text-xs text-teal-50/90 leading-relaxed">
+              جوایز نقدی ۵۰ میلیون تومانی همراه با اعطای تاییدیه رسمی شورای عالی قرآن
+            </p>
+
+            <div className="flex items-center gap-2 pt-2">
+              <Link
+                href="/submit-recitation"
+                className="bg-white text-[#015B66] hover:bg-teal-50 px-3.5 py-2 rounded-2xl text-xs font-black shadow-md flex items-center gap-1 transition-transform active:scale-95"
+              >
+                <Mic size={14} />
+                ارسال تلاوت مسابقه
+              </Link>
+              <Link
+                href="/duel/live"
+                className="bg-[#F45B69] hover:bg-[#E04856] text-white px-3 py-2 rounded-2xl text-xs font-black shadow-md shadow-rose-500/20 flex items-center gap-1 transition-transform active:scale-95"
+              >
+                <Trophy size={14} />
+                ورود به دوئل زنده
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* کارت زنجیره تمرین هفتگی (Streak Card) */}
+        <section className="bg-white rounded-3xl p-4 shadow-sm border border-slate-100 space-y-2.5">
+          <div className="flex justify-between items-center text-xs">
+            <span className="font-black text-slate-800 flex items-center gap-1.5">
+              <Calendar size={16} className="text-[#028090]" />
+              زنجیره مداومت در تلاوت و حفظ قرآن
+            </span>
+            <span className="text-[11px] text-emerald-600 font-bold">۷ روز پیوسته 🔥</span>
+          </div>
+
+          <div className="grid grid-cols-7 gap-1.5 pt-1">
+            {weekDays.map((item, idx) => (
+              <div
+                key={idx}
+                className={`flex flex-col items-center p-2 rounded-2xl border text-center transition-all ${
+                  item.today
+                    ? 'bg-[#028090] text-white border-teal-600 shadow-sm shadow-teal-700/20'
+                    : item.done
+                    ? 'bg-teal-50 text-[#015B66] border-teal-100'
+                    : 'bg-slate-50 text-slate-400 border-slate-100'
+                }`}
+              >
+                <span className="text-[10px] font-bold">{item.day}</span>
+                <div className="w-5 h-5 rounded-full mt-1 flex items-center justify-center">
+                  <CheckCircle2 size={13} className={item.today ? 'text-white' : 'text-teal-600'} />
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* دسترسی‌های سریع ارگونومیک (Quick Actions) */}
+        <section className="grid grid-cols-4 gap-2 text-center text-xs">
+          <Link
+            href="/submit-recitation"
+            className="bg-white p-3 rounded-2xl border border-slate-100 shadow-sm flex flex-col items-center hover:bg-teal-50/50 transition-colors"
+          >
+            <div className="w-11 h-11 rounded-2xl bg-teal-50 text-[#028090] flex items-center justify-center shadow-inner mb-1.5">
+              <Mic size={20} />
+            </div>
+            <span className="font-bold text-slate-800 text-[11px]">استودیو تلاوت</span>
+          </Link>
+
+          <Link
+            href="/mentors"
+            className="bg-white p-3 rounded-2xl border border-slate-100 shadow-sm flex flex-col items-center hover:bg-teal-50/50 transition-colors"
+          >
+            <div className="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shadow-inner mb-1.5">
+              <GraduationCap size={20} />
+            </div>
+            <span className="font-bold text-slate-800 text-[11px]">اساتید و داوران</span>
+          </Link>
+
+          <Link
+            href="/duel/live"
+            className="bg-white p-3 rounded-2xl border border-slate-100 shadow-sm flex flex-col items-center hover:bg-rose-50/50 transition-colors"
+          >
+            <div className="w-11 h-11 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center shadow-inner mb-1.5">
+              <Trophy size={20} />
+            </div>
+            <span className="font-bold text-slate-800 text-[11px]">دوئل زنده</span>
+          </Link>
+
+          <Link
+            href="/reports/latest"
+            className="bg-white p-3 rounded-2xl border border-slate-100 shadow-sm flex flex-col items-center hover:bg-amber-50/50 transition-colors"
+          >
+            <div className="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shadow-inner mb-1.5">
+              <Award size={20} />
+            </div>
+            <span className="font-bold text-slate-800 text-[11px]">آخرین کارنامه</span>
+          </Link>
+        </section>
+
+        {/* سرفصل‌های آموزشی و تمرین هوشمند تجوید */}
+        <section className="bg-white rounded-3xl p-4 shadow-sm border border-slate-100 space-y-3">
+          <div className="flex justify-between items-center text-xs">
+            <h3 className="font-black text-slate-900 flex items-center gap-1.5">
+              <BookOpen size={16} className="text-[#028090]" />
+              مسیرهای یادگیری و تمرین امروز
+            </h3>
+            <span className="text-[11px] text-[#028090] font-bold">مشاهده همه</span>
+          </div>
+
+          <div className="space-y-2.5">
+            {/* درس ۱ */}
+            <div className="flex items-center justify-between p-3 rounded-2xl bg-slate-50 border border-slate-100 hover:border-teal-200 transition-colors">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-teal-100 text-[#015B66] flex items-center justify-center font-bold text-sm">
+                  ۰۱
+                </div>
+                <div>
+                  <h4 className="text-xs font-bold text-slate-900">قواعد مخارج حروف صفیر (س، ص، ز)</h4>
+                  <p className="text-[10px] text-slate-400 mt-0.5">همراه با آنالیز بلادرنگ فرکانس صوتی</p>
+                </div>
+              </div>
+              <button className="w-8 h-8 rounded-full bg-[#028090] text-white flex items-center justify-center active:scale-95 transition-transform">
+                <Play size={13} className="mr-0.5" />
+              </button>
+            </div>
+
+            {/* درس ۲ */}
+            <div className="flex items-center justify-between p-3 rounded-2xl bg-slate-50 border border-slate-100 hover:border-teal-200 transition-colors">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-sm">
+                  ۰۲
+                </div>
+                <div>
+                  <h4 className="text-xs font-bold text-slate-900">انتقال نغمه از مقام بیات به صبا</h4>
+                  <p className="text-[10px] text-slate-400 mt-0.5">آموزش گام‌به‌گام استاد منشاوی</p>
+                </div>
+              </div>
+              <button className="w-8 h-8 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center">
+                <Play size={13} className="mr-0.5" />
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  );
+}
+```
+
+---
+
+## ۲. کد صفحه «استودیو، ارسال و ضبط تلاوت مسابقه» (Submit Recitation)
+**مسیر فایل در پروژه:** `pages/submit-recitation/index.tsx` یا `app/submit-recitation/page.tsx`
+
+```tsx
+'use client';
+
+import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
+import {
+  ArrowRight,
+  Mic,
+  Square,
+  RotateCcw,
+  UploadCloud,
+  CheckCircle2,
+  AlertCircle,
+  Sparkles,
+  Volume2,
+  FileCheck2,
+  BookOpen,
+  HelpCircle
+} from 'lucide-react';
+
+export default function SubmitRecitationPage() {
+  const [isRecording, setIsRecording] = useState<boolean>(false);
+  const [recordSeconds, setRecordSeconds] = useState<number>(0);
+  const [hasRecordedAudio, setHasRecordedAudio] = useState<boolean>(false);
+  const [noiseLevel, setNoiseLevel] = useState<number>(14); // dB
+  const [audioClarity, setAudioClarity] = useState<number>(96); // %
+
+  // تایمر ضبط صدا
+  useEffect(() => {
+    let timer: NodeJS.Timeout;
+    if (isRecording) {
+      timer = setInterval(() => {
+        setRecordSeconds((prev) => prev + 1);
+      }, 1000);
+    }
+    return () => clearInterval(timer);
+  }, [isRecording]);
+
+  const handleToggleRecord = () => {
+    if (isRecording) {
+      setIsRecording(false);
+      setHasRecordedAudio(true);
+    } else {
+      setRecordSeconds(0);
+      setIsRecording(true);
+      setHasRecordedAudio(false);
+    }
+  };
+
+  const formatTime = (totalSec: number) => {
+    const mins = Math.floor(totalSec / 60);
+    const secs = totalSec % 60;
+    return `${mins < 10 ? '۰' + mins : mins}:${secs < 10 ? '۰' + secs : secs}`;
+  };
+
+  return (
+    <div className="min-h-screen bg-[#F5FAFA] text-slate-800 font-sans pb-16 antialiased" dir="rtl">
+      
+      {/* هدر صفحه ارسال تلاوت */}
+      <header className="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-100 px-4 py-3 shadow-sm flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <Link href="/competitions" className="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-600 hover:bg-slate-100">
+            <ArrowRight size={18} />
+          </Link>
+          <h1 className="text-sm font-black text-slate-900">استودیو ارسال تلاوت و ثبت‌نام مسابقه</h1>
+        </div>
+        <span className="text-[10px] bg-teal-50 text-[#015B66] px-2.5 py-1 rounded-full font-bold border border-teal-100">
+          جام رمضان
+        </span>
+      </header>
+
+      <main className="max-w-md mx-auto px-4 pt-3 space-y-4">
+        
+        {/* قطعه و آیه قرآنی مسابقه با متن مصحف */}
+        <section className="bg-white rounded-3xl p-4 shadow-sm border border-slate-100 space-y-3">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <BookOpen size={16} className="text-[#028090]" />
+              <h2 className="text-xs font-black text-slate-900">سوره مبارکه فاطر (آیات ۱۵ تا ۱۸)</h2>
+            </div>
+            <span className="text-[10px] text-slate-400">حداکثر زمان مجاز: ۳ دقیقه</span>
+          </div>
+
+          <div className="p-4 bg-[#F5FAFA] rounded-2xl border border-teal-100/70 text-center leading-loose">
+            <p className="font-serif text-slate-900 text-base md:text-lg font-medium">
+              «يَا أَيُّهَا النَّاسُ أَنتُمُ الْفُقَرَاءُ إِلَى اللَّهِ ۖ وَاللَّهُ هُوَ الْغَنِيُّ الْحَمِيدُ • إِن يَشَأْ يُذْهِبْكُمْ وَيَأْتِ بِخَلْقٍ جَدِيدٍ»
+            </p>
+            <div className="flex items-center justify-center gap-2 mt-3 text-[10px] text-teal-700 font-bold bg-white p-2 rounded-xl border border-teal-100">
+              <span>نکته داوری: تفخیم حرف راء در «الْفُقَرَاء» و رعایت غنه اخفاء</span>
+            </div>
+          </div>
+        </section>
+
+        {/* استودیوی ضبط صوتی و پالس صدا */}
+        <section className="bg-white rounded-3xl p-5 shadow-[inset_-3px_-3px_6px_rgba(0,0,0,0.02),inset_3px_3px_6px_rgba(255,255,255,0.9),0_8px_20px_rgba(2,128,144,0.05)] border border-slate-100 text-center space-y-4">
+          <div className="space-y-1">
+            <span className="text-[11px] text-slate-400 font-medium">مدت زمان ضبط تلاوت</span>
+            <div className="text-2xl font-black font-mono text-slate-900">
+              {formatTime(recordSeconds)}
+            </div>
+          </div>
+
+          {/* موج صوتی زنده */}
+          <div className="h-14 bg-slate-50 rounded-2xl flex items-center justify-center gap-1.5 px-4 border border-slate-100">
+            {[20, 40, 70, 90, 60, 35, 80, 95, 50, 65, 85, 45, 30, 60, 75, 40].map((h, i) => (
+              <div
+                key={i}
+                className={`w-1 rounded-full transition-all duration-150 ${
+                  isRecording ? 'bg-[#028090]' : 'bg-slate-300'
+                }`}
+                style={{ height: isRecording ? `${h}%` : '20%' }}
+              />
+            ))}
+          </div>
+
+          {/* دکمه بزرگ ضبط */}
+          <div className="pt-2">
+            <button
+              onClick={handleToggleRecord}
+              className={`w-20 h-20 rounded-full text-white mx-auto flex items-center justify-center shadow-lg transition-transform active:scale-95 ${
+                isRecording
+                  ? 'bg-rose-500 shadow-rose-500/30 animate-pulse'
+                  : 'bg-gradient-to-tr from-[#015B66] to-[#028090] shadow-teal-700/25'
+              }`}
+            >
+              {isRecording ? <Square size={28} /> : <Mic size={32} />}
+            </button>
+            <p className="text-xs font-bold text-slate-700 mt-2">
+              {isRecording ? 'برای اتمام ضربه بزنید' : 'برای شروع ضبط ضربه بزنید'}
+            </p>
+          </div>
+        </section>
+
+        {/* پایش هوشمند هوش مصنوعی قبل از ارسال (AI Pre-flight Validation) */}
+        <section className="bg-white rounded-3xl p-4 shadow-sm border border-slate-100 space-y-3">
+          <div className="flex items-center justify-between text-xs">
+            <div className="flex items-center gap-1.5 text-[#015B66] font-bold">
+              <Sparkles size={16} className="text-[#028090]" />
+              <span>اعتبارسنجی کیفیت فایل پیش از ارسال (هوش مصنوعی):</span>
+            </div>
+            <span className="text-[10px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full font-bold">
+              تایید کیفیت استودیو
+            </span>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2 text-xs">
+            <div className="p-2.5 bg-slate-50 rounded-2xl border border-slate-100">
+              <span className="text-slate-400 block text-[10px]">نویز پس‌زمینه محیط:</span>
+              <span className="font-bold text-slate-800">{noiseLevel} dB (استاندارد عالی)</span>
+            </div>
+            <div className="p-2.5 bg-slate-50 rounded-2xl border border-slate-100">
+              <span className="text-slate-400 block text-[10px]">وضوح و رسایی صوت:</span>
+              <span className="font-bold text-[#028090]">{audioClarity}٪ (بدون شکستگی)</span>
+            </div>
+          </div>
+        </section>
+
+        {/* گزینه‌های نهایی ارسال */}
+        <section className="space-y-2 pt-2">
+          <button
+            disabled={!hasRecordedAudio && !isRecording}
+            className={`w-full py-4 rounded-2xl text-white font-black text-sm flex items-center justify-center gap-2 transition-all shadow-md ${
+              hasRecordedAudio
+                ? 'bg-gradient-to-r from-[#015B66] to-[#028090] shadow-teal-700/25 active:scale-95'
+                : 'bg-slate-300 cursor-not-allowed text-slate-500'
+            }`}
+          >
+            <FileCheck2 size={18} />
+            ثبت‌نام و ارسال تلاوت به هیئت داوران کشوری
+          </button>
+
+          <button className="w-full py-3 bg-white text-slate-700 border border-slate-200 rounded-2xl text-xs font-bold flex items-center justify-center gap-2 hover:bg-slate-50 transition-colors">
+            <UploadCloud size={16} />
+            یا آپلود فایل صوتی ضبط‌شده قبلی (MP3, WAV)
+          </button>
+        </section>
+
+      </main>
+    </div>
+  );
+}
+```
+
+---
+
+## ۳. کد صفحه «پروفایل، شناسنامه و افتخارات قاری» (Profile & Honors)
+**مسیر فایل در پروژه:** `pages/profile/index.tsx` یا `app/profile/page.tsx`
+
+```tsx
+'use client';
+
+import React from 'react';
+import Link from 'next/link';
+import {
+  Award,
+  ShieldCheck,
+  Trophy,
+  Flame,
+  Medal,
+  Star,
+  Download,
+  Share2,
+  Calendar,
+  Volume2,
+  Activity,
+  ChevronLeft
+} from 'lucide-react';
+
+export default function ProfilePage() {
+  const profileData = {
+    fullName: 'حسین مهدوی',
+    avatarText: 'مهدوی',
+    city: 'تهران، ایران',
+    licenseCode: 'MQ-1403-98214',
+    levelTitle: 'سطح ۱۹ (استادی - ممتاز کشوری)',
+    ranking: ۴۳,
+    totalRecitations: ۱۲۸,
+    winRate: ۸۷,
+  };
+
+  const medals = [
+    { title: 'قهرمان جام رمضان ۱۴۰۲', tier: 'طلا', color: 'from-amber-400 to-amber-600', icon: '🥇' },
+    { title: 'نفر دوم مسابقات استانی تجوید', tier: 'نقره', color: 'from-slate-300 to-slate-500', icon: '🥈' },
+    { title: 'نشان طلایی فصاحت وقف و ابتدا', tier: 'ویژه', color: 'from-teal-400 to-teal-600', icon: '🎖️' },
+  ];
+
+  return (
+    <div className="min-h-screen bg-[#F5FAFA] text-slate-800 font-sans pb-24 antialiased" dir="rtl">
+      
+      {/* هدر صفحه پروفایل */}
+      <header className="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-100 px-4 py-3 shadow-sm flex items-center justify-between">
+        <h1 className="text-sm font-black text-slate-900 flex items-center gap-1.5">
+          <ShieldCheck size={18} className="text-[#028090]" />
+          شناسنامه تخصصی و افتخارات قاری
+        </h1>
+        <button className="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-600 hover:bg-slate-100">
+          <Share2 size={16} />
+        </button>
+      </header>
+
+      <main className="max-w-md mx-auto px-4 pt-3 space-y-4">
+        
+        {/* کارت هویت و شناسنامه رسمی قاری */}
+        <section className="bg-white rounded-3xl p-5 shadow-[inset_-3px_-3px_6px_rgba(0,0,0,0.02),inset_3px_3px_6px_rgba(255,255,255,0.9),0_8px_20px_rgba(2,128,144,0.06)] border border-teal-50 text-center relative overflow-hidden">
+          <div className="w-20 h-20 rounded-full mx-auto p-1 bg-gradient-to-tr from-[#028090] to-teal-400 shadow-md">
+            <div className="w-full h-full rounded-full bg-teal-800 text-white flex items-center justify-center font-black text-lg">
+              {profileData.avatarText}
+            </div>
+          </div>
+
+          <h2 className="text-base font-black text-slate-900 mt-2">{profileData.fullName}</h2>
+          <p className="text-xs text-slate-400">{profileData.city}</p>
+
+          <div className="mt-2.5 inline-flex items-center gap-1.5 bg-teal-50 text-[#015B66] px-3 py-1 rounded-full text-xs font-black border border-teal-100">
+            <ShieldCheck size={14} className="text-[#028090]" />
+            <span>کد رهگیری اوقاف: {profileData.licenseCode}</span>
+          </div>
+
+          {/* آمار خلاصه */}
+          <div className="grid grid-cols-3 gap-2 mt-4 pt-4 border-t border-slate-100">
+            <div className="p-2 bg-slate-50 rounded-2xl">
+              <span className="text-[10px] text-slate-400 block font-medium">رتبه کشوری</span>
+              <span className="text-sm font-black text-[#028090] font-sans">#{profileData.ranking}</span>
+            </div>
+            <div className="p-2 bg-slate-50 rounded-2xl">
+              <span className="text-[10px] text-slate-400 block font-medium">کل تلاوت‌ها</span>
+              <span className="text-sm font-black text-slate-800 font-sans">{profileData.totalRecitations}</span>
+            </div>
+            <div className="p-2 bg-slate-50 rounded-2xl">
+              <span className="text-[10px] text-slate-400 block font-medium">نرخ پیروزی</span>
+              <span className="text-sm font-black text-emerald-600 font-sans">{profileData.winRate}٪</span>
+            </div>
+          </div>
+        </section>
+
+        {/* تالار افتخارات و مدال‌های مسابقاتی */}
+        <section className="bg-white rounded-3xl p-4 shadow-sm border border-slate-100 space-y-3">
+          <div className="flex justify-between items-center text-xs">
+            <h3 className="font-black text-slate-900 flex items-center gap-1.5">
+              <Trophy size={16} className="text-amber-500" />
+              ویترین مدال‌ها و افتخارات کشوری
+            </h3>
+            <span className="text-[11px] text-slate-400">۳ مدال رسمی</span>
+          </div>
+
+          <div className="space-y-2">
+            {medals.map((m, idx) => (
+              <div key={idx} className="flex items-center justify-between p-3 rounded-2xl bg-slate-50 border border-slate-100">
+                <div className="flex items-center gap-2.5">
+                  <span className="text-2xl">{m.icon}</span>
+                  <div>
+                    <h4 className="text-xs font-bold text-slate-800">{m.title}</h4>
+                    <span className="text-[10px] text-slate-400 font-medium">رده: {m.tier}</span>
+                  </div>
+                </div>
+                <span className="text-[10px] text-teal-700 font-bold bg-teal-50 px-2.5 py-0.5 rounded-full border border-teal-100">
+                  تایید شده
+                </span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* گواهی‌نامه‌های رسمی دیجیتال با قابلیت دانلود */}
+        <section className="bg-white rounded-3xl p-4 shadow-sm border border-slate-100 space-y-3">
+          <div className="flex justify-between items-center text-xs">
+            <h3 className="font-black text-slate-900 flex items-center gap-1.5">
+              <Award size={16} className="text-[#028090]" />
+              گواهی‌نامه‌های رسمی و مدارک بین‌المللی
+            </h3>
+          </div>
+
+          <div className="p-3 bg-teal-50/70 rounded-2xl border border-teal-100 flex items-center justify-between">
+            <div>
+              <p className="text-xs font-bold text-slate-800">مدرک سطح ۲ قرائت تحقیق و فصاحت</p>
+              <p className="text-[10px] text-slate-400 mt-0.5">صادر شده توسط مرکز مسابقات و اوقاف</p>
+            </div>
+            <button className="flex items-center gap-1 text-xs font-bold text-[#028090] bg-white px-3 py-1.5 rounded-xl border border-teal-100 shadow-xs">
+              <Download size={13} />
+              دریافت PDF
+            </button>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  );
+}
+```
+
+---
+
+## راهنمای گام‌به‌گام جایگزینی و Push کردن در گیت‌هاب:
+
+۱. **به‌روزرسانی پیکربندی Tailwind:** کدهای `tailwind.config.js` موجود در سند اول را جایگزین فایل فعلی پروژه کنید.
+۲. **قرار دادن فایل‌ها در سورس:** کدهای بالا را به ترتیب در پوشه‌های `pages/` یا `app/` ریپازیتوری خود قرار دهید.
+۳. **دستورات نهایی Git:**
+```bash
+git add .
+git commit -m "feat: replace UI with unified claymorphic Quranic design system"
+git push origin main
+```
+
+})();
+</script>
+</div>
+<!-- STITCH_THREEJS_END:ANIMATION_42 -->
+</body>
+</html>

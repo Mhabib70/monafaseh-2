@@ -1,0 +1,582 @@
+# کد کامل JSX/React صفحه «کارنامه جامع و تحلیل هوشمند تلاوت» (Monafaseh Comprehensive Recitation Scorecard)
+
+این فایل شامل کامپوننت کامل و آماده‌ی اجرای React / Next.js به همراه استایل‌های استاندارد Tailwind CSS و آیکون‌های `lucide-react` برای صفحه کارنامه جامع مسابقاتی است.
+
+---
+
+```tsx
+// pages/reports/[id].tsx یا components/scorecard/ScorecardView.tsx
+'use client';
+
+import React, { useState } from 'react';
+import Link from 'next/link';
+import {
+  ArrowRight,
+  MoreVertical,
+  CheckCircle2,
+  AlertCircle,
+  FileDown,
+  Share2,
+  Award,
+  Mic,
+  Calendar,
+  Volume2,
+  Play,
+  Pause,
+  RotateCcw,
+  Bookmark,
+  TrendingUp,
+  ShieldCheck,
+  ChevronLeft,
+  Sparkles,
+  Layers,
+  Activity,
+  Check,
+  Music,
+  BookOpen
+} from 'lucide-react';
+
+// --- داده‌های ساختاریافته کارنامه ---
+interface ScoreCategory {
+  id: string;
+  title: string;
+  score: number;
+  maxScore: number;
+  percentage: number;
+  positiveNote?: string;
+  warningNote?: string;
+  metrics?: { label: string; value: string }[];
+  accentColor: string;
+}
+
+const scoreCategories: ScoreCategory[] = [
+  {
+    id: 'tajweed',
+    title: 'تجوید و فصاحت ادای کلمات',
+    score: 32,
+    maxScore: 35,
+    percentage: 91,
+    positiveNote: 'رعایت دقیق زمان غنه در اخفاء نون ساکنه و صحت مخارج صفیر.',
+    warningNote: 'دقت ویژه به تفخیم حرف راء در عبارت «الْفُقَرَاء» و عدم لغزش در قلقله.',
+    accentColor: '#028090',
+  },
+  {
+    id: 'voice',
+    title: 'صوت و توانمندی حنجره',
+    score: 18,
+    maxScore: 20,
+    percentage: 90,
+    metrics: [
+      { label: 'طول نفس ثبت‌شده', value: '۲۸ ثانیه (بسیار مطلوب)' },
+      { label: 'طنین و شفافیت فرکانسی', value: '۲۴۰ هرتز (بدون گرفتگی)' },
+      { label: 'انعطاف صوتی حنجره', value: '۹۲٪ پایداری فرکانس' },
+    ],
+    accentColor: '#00A896',
+  },
+  {
+    id: 'maqam',
+    title: 'لحن، مقامات و نغمات قرآنی',
+    score: 30.5,
+    maxScore: 35,
+    percentage: 87,
+    metrics: [
+      { label: 'نغمات اجراشده', value: 'مقام بیات و صبا (انتقال روان به اوج صبا)' },
+    ],
+    warningNote: 'نکته لحنی: لغزش جزئی نیم‌پرده در صعود به پرده اوج مقام رست در آیه ۱۷.',
+    accentColor: '#E76F51',
+  },
+  {
+    id: 'waqf',
+    title: 'وقف و ابتدا و سلامت معنایی',
+    score: 8.0,
+    maxScore: 10,
+    percentage: 80,
+    positiveNote: 'وقف بسیار بجا و تام بر عبارت «الْغَنِیُّ الْحَمِیدُ» و حفظ سلامت کلام و پیوند نحوی کلمات؛ کاملاً مطلوب.',
+    accentColor: '#F4A261',
+  },
+];
+
+const skillMatrix = [
+  { name: 'ادای حروف حلقوی (ع، ح)', value: 96, color: 'bg-[#028090]' },
+  { name: 'انعطاف صوتی و تحریر', value: 85, color: 'bg-[#E76F51]' },
+  { name: 'طنین و مساحت صوتی', value: 92, color: 'bg-[#028090]' },
+  { name: 'فصاحت و قرائت عاصم', value: 89, color: 'bg-[#00A896]' },
+  { name: 'کنترل استرس و ضربان', value: 94, color: 'bg-[#028090]' },
+  { name: 'تطبیق نغمه با معنا', value: 82, color: 'bg-[#028090]' },
+];
+
+export default function ScorecardPage() {
+  const [activeTab, setActiveTab] = useState<'all' | 'tajweed' | 'voice' | 'maqam' | 'waqf'>('all');
+  const [isPlayingRecitation, setIsPlayingRecitation] = useState(false);
+  const [isPlayingMentorVoice, setIsPlayingMentorVoice] = useState(false);
+  const [playbackSpeed, setPlaybackSpeed] = useState<'0.75x' | '1x' | '1.25x'>('1x');
+
+  // میله‌های ویژوالایزر صوتی
+  const waveformBars = [18, 28, 42, 65, 88, 52, 34, 75, 98, 62, 44, 25, 58, 90, 72, 48, 32, 22, 45, 68, 54, 30];
+
+  return (
+    <div className="min-h-screen bg-[#F5FAFA] text-slate-800 font-sans pb-28 antialiased selection:bg-teal-100 selection:text-teal-900" dir="rtl">
+      
+      {/* ۱. هدر اپلیکیشن */}
+      <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-100 shadow-sm px-4 py-3 flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <Link href="/reports" className="w-9 h-9 rounded-full bg-slate-50 flex items-center justify-center text-slate-600 hover:bg-slate-100 active:scale-95 transition-transform">
+            <ArrowRight size={18} />
+          </Link>
+          <div>
+            <h1 className="text-sm font-black text-slate-800 flex items-center gap-1.5">
+              <ShieldCheck size={18} className="text-[#028090]" />
+              کارنامه جامع و تحلیل هوشمند تلاوت
+            </h1>
+            <p className="text-[11px] text-slate-500 font-medium">کارنامه رسمی مسابقات منافسه و تاییدیه اوقاف</p>
+          </div>
+        </div>
+        <button className="w-8 h-8 rounded-full flex items-center justify-center text-slate-500 hover:text-slate-800">
+          <MoreVertical size={18} />
+        </button>
+      </header>
+
+      <main className="max-w-md mx-auto px-4 pt-4 space-y-4">
+        
+        {/* ۲. کارت مشخصات تلاوت و داوری */}
+        <section className="bg-white rounded-3xl p-4 shadow-[inset_-3px_-3px_6px_rgba(0,0,0,0.02),inset_3px_3px_6px_rgba(255,255,255,0.9),0_6px_20px_rgba(2,128,144,0.05)] border border-teal-50">
+          <div className="flex items-start justify-between">
+            <div className="flex items-center gap-2.5">
+              <div className="w-10 h-10 rounded-2xl bg-teal-50 text-[#028090] flex items-center justify-center shadow-inner">
+                <BookOpen size={20} />
+              </div>
+              <div>
+                <div className="flex items-center gap-2">
+                  <h2 className="text-sm font-bold text-slate-900">سوره مبارکه فاطر (آیات ۱۵ الی ۱۸)</h2>
+                </div>
+                <div className="flex items-center gap-2 mt-1 text-[11px] text-slate-500">
+                  <span>سرداور: حاج حمیدرضا رضایی</span>
+                  <span className="w-1 h-1 rounded-full bg-slate-300" />
+                  <span className="text-[#028090] font-semibold flex items-center gap-1">
+                    <Sparkles size={12} /> دستیار تحلیلی: Tajweed AI Pro
+                  </span>
+                </div>
+              </div>
+            </div>
+            <span className="inline-flex items-center gap-1 text-[10px] font-bold bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full border border-emerald-100">
+              <CheckCircle2 size={12} /> مهر اصالت دیجیتال
+            </span>
+          </div>
+
+          {/* اکشن‌های کارنامه: PDF و اشتراک‌گذاری */}
+          <div className="grid grid-cols-2 gap-2 mt-4 pt-3 border-t border-slate-100">
+            <button className="flex items-center justify-center gap-1.5 py-2 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-2xl transition-colors">
+              <Share2 size={14} />
+              اشتراک‌گذاری با استاد/مربی
+            </button>
+            <button className="flex items-center justify-center gap-1.5 py-2 px-3 bg-[#028090]/10 hover:bg-[#028090]/15 text-[#028090] text-xs font-bold rounded-2xl transition-colors">
+              <FileDown size={14} />
+              خروجی رسمی PDF (با مهر)
+            </button>
+          </div>
+        </section>
+
+        {/* ۳. تب‌های فیلتر دسته‌بندی نمرات */}
+        <section className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs no-scrollbar">
+          <button
+            onClick={() => setActiveTab('all')}
+            className={`px-3.5 py-2 rounded-full font-bold whitespace-nowrap transition-all ${
+              activeTab === 'all'
+                ? 'bg-[#028090] text-white shadow-md shadow-teal-700/20'
+                : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-100'
+            }`}
+          >
+            نمای کلی و خلاصه
+          </button>
+          <button
+            onClick={() => setActiveTab('tajweed')}
+            className={`px-3.5 py-2 rounded-full font-bold whitespace-nowrap transition-all ${
+              activeTab === 'tajweed'
+                ? 'bg-[#028090] text-white shadow-md shadow-teal-700/20'
+                : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-100'
+            }`}
+          >
+            تجوید و مخارج (۳۵)
+          </button>
+          <button
+            onClick={() => setActiveTab('voice')}
+            className={`px-3.5 py-2 rounded-full font-bold whitespace-nowrap transition-all ${
+              activeTab === 'voice'
+                ? 'bg-[#028090] text-white shadow-md shadow-teal-700/20'
+                : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-100'
+            }`}
+          >
+            صوت و توانمندی (۲۰)
+          </button>
+          <button
+            onClick={() => setActiveTab('maqam')}
+            className={`px-3.5 py-2 rounded-full font-bold whitespace-nowrap transition-all ${
+              activeTab === 'maqam'
+                ? 'bg-[#028090] text-white shadow-md shadow-teal-700/20'
+                : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-100'
+            }`}
+          >
+            لحن و مقامات (۳۵)
+          </button>
+          <button
+            onClick={() => setActiveTab('waqf')}
+            className={`px-3.5 py-2 rounded-full font-bold whitespace-nowrap transition-all ${
+              activeTab === 'waqf'
+                ? 'bg-[#028090] text-white shadow-md shadow-teal-700/20'
+                : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-100'
+            }`}
+          >
+            وقف و ابتدا (۱۰)
+          </button>
+        </section>
+
+        {/* ۴. نمایشگر حلقوی نمره کل کارنامه (Radial Master Score) */}
+        <section className="bg-white rounded-3xl p-5 text-center shadow-[inset_-3px_-3px_8px_rgba(0,0,0,0.02),inset_3px_3px_8px_rgba(255,255,255,0.95),0_10px_25px_rgba(2,128,144,0.06)] border border-slate-100 relative overflow-hidden">
+          <div className="relative w-36 h-36 mx-auto flex items-center justify-center">
+            {/* SVG گیج شعاعی */}
+            <svg className="w-full h-full transform -rotate-90" viewBox="0 0 120 120">
+              <circle
+                cx="60"
+                cy="60"
+                r="50"
+                className="text-slate-100"
+                strokeWidth="10"
+                stroke="currentColor"
+                fill="transparent"
+              />
+              <circle
+                cx="60"
+                cy="60"
+                r="50"
+                className="text-[#028090] transition-all duration-1000 ease-out"
+                strokeWidth="10"
+                strokeDasharray={2 * Math.PI * 50}
+                strokeDashoffset={2 * Math.PI * 50 * (1 - 0.885)}
+                strokeLinecap="round"
+                stroke="currentColor"
+                fill="transparent"
+              />
+            </svg>
+            <div className="absolute flex flex-col items-center justify-center">
+              <div className="w-7 h-7 rounded-full bg-teal-50 text-[#028090] flex items-center justify-center mb-0.5 shadow-sm">
+                <Award size={16} />
+              </div>
+              <span className="text-3xl font-black text-slate-900 tracking-tight">۸۸.۵</span>
+              <span className="text-[10px] text-slate-400 font-bold">از ۱۰۰ / نمره کل</span>
+            </div>
+          </div>
+
+          <div className="mt-3">
+            <span className="inline-block bg-teal-50 text-[#015B66] text-xs font-black px-3 py-1 rounded-full border border-teal-100">
+              سطح: ممتاز (حائز رتبه برتر استانی)
+            </span>
+            <div className="flex items-center justify-center gap-1.5 text-xs text-slate-600 mt-2 font-medium">
+              <TrendingUp size={14} className="text-[#028090]" />
+              <span>۱۴٪ بالاتر از میانگین شرکت‌کنندگان جام رمضان</span>
+              <span className="w-1 h-1 rounded-full bg-slate-300" />
+              <span className="font-bold text-[#028090]">رتبه ۴۳ کشوری</span>
+            </div>
+          </div>
+
+          <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-center gap-2 text-xs text-emerald-800 bg-emerald-50/70 p-2.5 rounded-2xl">
+            <span className="text-base">🏆</span>
+            <span className="font-bold">واجد شرایط شرکت در مرحله نیمه‌نهایی لیگ قهرمانان قرآن کریم</span>
+          </div>
+        </section>
+
+        {/* ۵. تفکیک نمرات چهارگانه داوری */}
+        <section className="space-y-3">
+          <div className="flex items-center justify-between text-xs px-1">
+            <h3 className="font-black text-slate-900 flex items-center gap-1.5">
+              <Layers size={16} className="text-[#028090]" />
+              تفکیک نمرات چهارگانه داوری بین‌المللی
+            </h3>
+            <span className="text-slate-400 font-medium">مجموع ۱۰۰ نمره</span>
+          </div>
+
+          {scoreCategories
+            .filter((cat) => activeTab === 'all' || activeTab === cat.id)
+            .map((cat) => (
+              <div
+                key={cat.id}
+                className="bg-white rounded-3xl p-4 shadow-sm border border-slate-100 space-y-3"
+              >
+                <div className="flex justify-between items-center">
+                  <div className="flex items-center gap-2">
+                    <div
+                      className="w-2.5 h-2.5 rounded-full"
+                      style={{ backgroundColor: cat.accentColor }}
+                    />
+                    <span className="font-bold text-slate-800 text-sm">{cat.title}</span>
+                  </div>
+                  <div className="text-left font-sans flex items-center gap-1">
+                    <span className="text-slate-900 font-black text-base">{cat.score}</span>
+                    <span className="text-slate-400 text-xs">/ {cat.maxScore}</span>
+                    <span
+                      className="text-xs px-2 py-0.5 rounded-full mr-1.5 font-bold"
+                      style={{
+                        backgroundColor: `${cat.accentColor}15`,
+                        color: cat.accentColor,
+                      }}
+                    >
+                      {cat.percentage}٪ تحقق
+                    </span>
+                  </div>
+                </div>
+
+                {/* نوار پیشرفت */}
+                <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+                  <div
+                    className="h-2 rounded-full transition-all duration-700"
+                    style={{
+                      width: `${cat.percentage}%`,
+                      backgroundColor: cat.accentColor,
+                    }}
+                  />
+                </div>
+
+                {/* متغیرها و متریک‌های فنی */}
+                {cat.metrics && (
+                  <div className="bg-slate-50/80 rounded-2xl p-2.5 space-y-1.5 text-xs text-slate-600">
+                    {cat.metrics.map((m, idx) => (
+                      <div key={idx} className="flex justify-between items-center">
+                        <span className="text-slate-500">{m.label}:</span>
+                        <span className="font-bold text-slate-800">{m.value}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {/* نکته مثبت */}
+                {cat.positiveNote && (
+                  <div className="flex items-start gap-2 text-xs text-emerald-800 bg-emerald-50/70 p-2.5 rounded-2xl border border-emerald-100/50">
+                    <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-emerald-600" />
+                    <span className="leading-relaxed">
+                      <strong className="font-bold">نکته مثبت:</strong> {cat.positiveNote}
+                    </span>
+                  </div>
+                )}
+
+                {/* تذکر داوری */}
+                {cat.warningNote && (
+                  <div className="flex items-start gap-2 text-xs text-amber-900 bg-amber-50/70 p-2.5 rounded-2xl border border-amber-100/60">
+                    <AlertCircle size={15} className="mt-0.5 shrink-0 text-amber-600" />
+                    <span className="leading-relaxed">
+                      <strong className="font-bold">تذکر داور:</strong> {cat.warningNote}
+                    </span>
+                  </div>
+                )}
+              </div>
+            ))}
+        </section>
+
+        {/* ۶. پلیر پیشرفته صوتی و تایم‌لاین خطایابی */}
+        <section className="bg-white rounded-3xl p-5 shadow-sm border border-slate-100 space-y-4">
+          <div className="flex justify-between items-center text-xs">
+            <div className="flex items-center gap-2">
+              <div className="w-8 h-8 rounded-full bg-teal-50 text-[#028090] flex items-center justify-center">
+                <Music size={16} />
+              </div>
+              <div>
+                <h4 className="font-bold text-slate-800">پخش صوت ارزیابی‌شده تلاوت</h4>
+                <p className="text-[10px] text-slate-400">همراه با علامت‌گذاری لحظه‌ای خطاها و امتیازات داور</p>
+              </div>
+            </div>
+            <span className="font-mono text-[#028090] font-black text-xs dir-ltr">۰۱:۴۵ / ۰۳:۰۰</span>
+          </div>
+
+          {/* نوسان‌نما (Audio Waveform) با پین‌های داوری */}
+          <div className="relative py-4 flex items-center justify-between gap-1 h-20 bg-slate-50 rounded-2xl px-4 border border-slate-100/80">
+            {waveformBars.map((height, i) => {
+              const isHighlightGreen = i === 6; // تحسین بیات (۰۰:۲۴)
+              const isHighlightRed = i === 12; // مد عارض (۰۱:۰۵)
+              const isHighlightTeal = i === 17; // قلقله کبری (۰۱:۳۰)
+
+              return (
+                <div
+                  key={i}
+                  className={`w-1.5 rounded-full transition-all duration-300 ${
+                    isHighlightRed
+                      ? 'bg-rose-500 scale-y-110 shadow-sm shadow-rose-500/50'
+                      : isHighlightGreen
+                      ? 'bg-emerald-500 scale-y-110 shadow-sm shadow-emerald-500/50'
+                      : isHighlightTeal
+                      ? 'bg-[#028090] scale-y-110'
+                      : i < 11
+                      ? 'bg-[#00A896]'
+                      : 'bg-slate-200'
+                  }`}
+                  style={{ height: `${height}%` }}
+                />
+              );
+            })}
+          </div>
+
+          {/* برچسب‌های راهنمای تایم‌لاین */}
+          <div className="flex flex-wrap gap-2 text-[11px]">
+            <span className="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-xl font-medium border border-emerald-100">
+              <span className="w-2 h-2 rounded-full bg-emerald-500" /> تحسین بیات (۰۰:۲۴)
+            </span>
+            <span className="inline-flex items-center gap-1.5 bg-rose-50 text-rose-700 px-2.5 py-1 rounded-xl font-medium border border-rose-100">
+              <span className="w-2 h-2 rounded-full bg-rose-500" /> مد عارض (۰۱:۰۵)
+            </span>
+            <span className="inline-flex items-center gap-1.5 bg-teal-50 text-[#028090] px-2.5 py-1 rounded-xl font-medium border border-teal-100">
+              <span className="w-2 h-2 rounded-full bg-[#028090]" /> قلقله کبری (۰۱:۳۰)
+            </span>
+          </div>
+
+          {/* کنترلرهای پلیر */}
+          <div className="flex justify-between items-center pt-2">
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => {
+                  const speeds: ('0.75x' | '1x' | '1.25x')[] = ['0.75x', '1x', '1.25x'];
+                  const nextIndex = (speeds.indexOf(playbackSpeed) + 1) % speeds.length;
+                  setPlaybackSpeed(speeds[nextIndex]);
+                }}
+                className="text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 px-2.5 py-1 rounded-xl transition-colors"
+              >
+                {playbackSpeed}
+              </button>
+              <button className="text-slate-400 hover:text-slate-600 p-1.5">
+                <RotateCcw size={16} />
+              </button>
+              <button className="text-slate-400 hover:text-slate-600 p-1.5">
+                <Bookmark size={16} />
+              </button>
+            </div>
+            
+            <button
+              onClick={() => setIsPlayingRecitation(!isPlayingRecitation)}
+              className="w-12 h-12 bg-gradient-to-tr from-[#015B66] to-[#028090] text-white rounded-full flex items-center justify-center shadow-lg shadow-teal-700/25 active:scale-95 transition-transform"
+            >
+              {isPlayingRecitation ? <Pause size={20} /> : <Play size={20} className="mr-0.5" />}
+            </button>
+          </div>
+        </section>
+
+        {/* ۷. بازخورد و تحلیل صوتی استاد داور */}
+        <section className="bg-white rounded-3xl p-5 shadow-sm border border-slate-100 space-y-3.5">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="w-11 h-11 rounded-2xl bg-teal-100 flex items-center justify-center text-[#015B66] font-bold text-base shadow-inner">
+                رضایی
+              </div>
+              <div>
+                <h4 className="text-xs font-black text-slate-900">بازخورد و تحلیل صوتی استاد رضایی</h4>
+                <p className="text-[10px] text-slate-400">داور بین‌المللی مسابقات قرآن کریم</p>
+              </div>
+            </div>
+            <span className="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full font-bold">صوت داور</span>
+          </div>
+
+          {/* نوار ویس داور */}
+          <div className="flex items-center gap-3 bg-teal-50/60 p-3 rounded-2xl border border-teal-100/60">
+            <button
+              onClick={() => setIsPlayingMentorVoice(!isPlayingMentorVoice)}
+              className="w-9 h-9 rounded-full bg-[#F45B69] text-white flex items-center justify-center shadow-md shadow-rose-500/25 shrink-0 active:scale-95 transition-transform"
+            >
+              {isPlayingMentorVoice ? <Pause size={16} /> : <Play size={16} className="mr-0.5" />}
+            </button>
+            <div className="flex-1">
+              <p className="text-xs font-bold text-slate-800">توضیح صوتی در خصوص اوج‌گیری مقام بیات</p>
+              <p className="text-[10px] text-slate-400 font-mono mt-0.5">۰۰:۳۵ دقیقه</p>
+            </div>
+            <Volume2 size={16} className="text-[#028090]" />
+          </div>
+
+          {/* باکس توصیه راهبردی */}
+          <div className="bg-gradient-to-br from-teal-50/80 to-teal-50/30 p-3.5 rounded-2xl border border-teal-100 space-y-1.5">
+            <div className="flex items-center gap-1.5 text-xs font-bold text-[#015B66]">
+              <Sparkles size={14} className="text-[#028090]" />
+              <span>توصیه راهبردی برای صعود به مرحله نهایی:</span>
+            </div>
+            <p className="text-xs text-slate-700 leading-relaxed">
+              «قاری عزیز، در آیات پایانی سوره فاطر تحریرهای بسیار جذابی در مقام بیات اجرا کردید. برای جلسه آینده، روی تقویت تحریرهای ربع‌پرده در پرده اوج تمرکز نمایید و تمرینات تنفس دیافراگمی را مداومت کنید.»
+            </p>
+          </div>
+        </section>
+
+        {/* ۸. ماتریس چندبعدی مهارت‌های قاری */}
+        <section className="bg-white rounded-3xl p-5 shadow-sm border border-slate-100 space-y-3">
+          <div className="flex items-center justify-between text-xs">
+            <h4 className="font-black text-slate-900 flex items-center gap-1.5">
+              <Activity size={16} className="text-[#028090]" />
+              تحلیل چندبعدی مهارت‌های قاری
+            </h4>
+            <span className="text-emerald-600 font-bold flex items-center gap-1 text-[11px]">
+              <TrendingUp size={12} /> +۲.۵+ نمره ارتقای شاخص تجوید نسبت به کارنامه گذشته
+            </span>
+          </div>
+
+          <div className="space-y-2.5 pt-1">
+            {skillMatrix.map((skill, index) => (
+              <div key={index} className="space-y-1">
+                <div className="flex justify-between items-center text-xs">
+                  <span className="text-slate-600 font-medium">{skill.name}</span>
+                  <span className="font-sans font-bold text-slate-900">{skill.value}٪</span>
+                </div>
+                <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+                  <div
+                    className={`h-2 rounded-full ${skill.color} transition-all duration-700`}
+                    style={{ width: `${skill.value}%` }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
+            <span className="flex items-center gap-1 font-medium">
+              <Award size={14} className="text-amber-500" />
+              پیشرفت در رنکینگ استانی: صعود ۱۲ پله‌ای
+            </span>
+            <Link href="/competitions" className="text-[#028090] font-bold hover:underline">
+              مشاهده تابلوی امتیازات &gt;
+            </Link>
+          </div>
+        </section>
+
+        {/* ۹. دکمه‌های اقدام اصلی (Call to Action) */}
+        <section className="space-y-2.5 pt-2">
+          {/* دکمه برجسته رزرو جلسه رفع اشکال */}
+          <Link
+            href="/mentors"
+            className="w-full py-4 px-4 bg-gradient-to-r from-[#F45B69] to-[#E04856] text-white rounded-2xl flex items-center justify-center gap-2 font-black text-sm shadow-[inset_-3px_-3px_6px_rgba(0,0,0,0.15),inset_3px_3px_6px_rgba(255,255,255,0.4),0_8px_20px_rgba(244,91,105,0.25)] active:scale-[0.98] transition-all"
+          >
+            <Calendar size={18} />
+            رزرو جلسه رفع اشکال اختصاصی با استاد رضایی (۲۰٪ تخفیف مسابقاتی)
+          </Link>
+
+          {/* دکمه ضبط و ارسال مجدد تلاوت تصحیح‌شده */}
+          <Link
+            href="/submit-recitation"
+            className="w-full py-3.5 px-4 bg-white hover:bg-slate-50 text-[#028090] border-2 border-[#028090] rounded-2xl flex items-center justify-center gap-2 font-bold text-sm shadow-sm active:scale-[0.98] transition-all"
+          >
+            <Mic size={18} />
+            ضبط و ارسال مجدد تلاوت تصحیح‌شده برای ارزیابی مجدد
+          </Link>
+
+          <div className="text-center pt-1">
+            <Link
+              href="/competitions"
+              className="text-xs text-slate-500 hover:text-[#028090] font-semibold inline-flex items-center gap-1 transition-colors"
+            >
+              مشاهده جایگاه در لیدربورد زنده مسابقات کشوری
+              <ChevronLeft size={14} />
+            </Link>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  );
+}
+```
+
+---
+
+## راهنمای استفاده و ادغام در پروژه:
+۱. نیازمندی‌ها: `lucide-react` و استایل‌های Tailwind CSS.
+۲. جهت فونت فارسی و اعداد، کلاس `dir="rtl"` و فونت `Vazirmatn` اعمال شده است.
+۳. در صورت اتصال به بک‌اند، نمرات از آبجکت ارسالی API مسابقات اوقاف و الگوریتم هوش مصنوعی جایگزین مقادیر اولیه خواهند شد.

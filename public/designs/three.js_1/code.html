@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+    }
+  </style>
+</head>
+<body>
+<!-- STITCH_THREEJS_START:ANIMATION_41 class="fixed inset-0 w-full h-full bg-transparent" -->
+<div class="fixed inset-0 w-full h-full bg-transparent" style="display:block;">
+<script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
+<div id="threejs-container-ANIMATION_41" style="width:100%;height:100%"></div>
+<script>
+(function() {
+  const container = document.getElementById('threejs-container-ANIMATION_41');
+  const devicePixelRatio = window.devicePixelRatio || 1;
+  # کد جامع و یکپارچه JSX/React صفحه «دوئل زنده تلاوت قرآن (1v1 Live Duel)»
+
+این فایل شامل کامپوننت کامل، تعاملی و آماده اجرای React / Next.js به همراه استایل‌های استاندارد Tailwind CSS، آیکون‌های `lucide-react`، سیستم تایمر معکوس، استماع تلاوت مرجع، انتخاب مقام صوتی، پایش هوش مصنوعی Tajweed AI و دکمه ارگونومیک Hold-to-Recite برای صفحه دوئل زنده مسابقات منافسه است.
+
+---
+
+```tsx
+// pages/duel/live.tsx یا components/duel/LiveDuelView.tsx
+'use client';
+
+import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
+import {
+  X,
+  Volume2,
+  VolumeX,
+  Mic,
+  Sparkles,
+  Users,
+  Play,
+  Pause,
+  Award,
+  Zap,
+  CheckCircle2,
+  AlertTriangle,
+  RotateCcw,
+  Flame,
+  HelpCircle,
+  Radio,
+  Share2,
+  Music
+} from 'lucide-react';
+
+interface ReciterProfile {
+  name: string;
+  avatar: string;
+  level: string;
+  score: number;
+  accuracy: number;
+  streak: number;
+  countryOrCity: string;
+}
+
+export default function LiveDuelPage() {
+  // --- استیت‌های تعاملی دوئل ---
+  const [secondsRemaining, setSecondsRemaining] = useState<number>(38);
+  const [isDuelActive, setIsDuelActive] = useState<boolean>(true);
+  const [isPlayingReferenceAudio, setIsPlayingReferenceAudio] = useState<boolean>(false);
+  const [isReciting, setIsReciting] = useState<boolean>(false);
+  const [selectedMaqam, setSelectedMaqam] = useState<string>('صبا');
+  const [audioLevel, setAudioLevel] = useState<number>(65);
+  const [aiTajweedStatus, setAiTajweedStatus] = useState<'analyzing' | 'perfect' | 'warning'>('perfect');
+  const [liveSpectatorsCount, setLiveSpectatorsCount] = useState<number>(۱۴۲۰);
+
+  // متسابقین
+  const reciterUser: ReciterProfile = {
+    name: 'حسین مهدوی (شما)',
+    avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80',
+    level: 'سطح ۱۸ (ممتاز)',
+    score: ۸۸.۴,
+    accuracy: ۹۴,
+    streak: ۵,
+    countryOrCity: 'تهران، ایران',
+  };
+
+  const reciterOpponent: ReciterProfile = {
+    name: 'عبدالرحمن یوسف',
+    avatar: 'https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&w=150&q=80',
+    level: 'سطح ۱۹ (استادی)',
+    score: ۸۹.۱,
+    accuracy: ۹۲,
+    streak: ۳,
+    countryOrCity: 'قاهره، مصر',
+  };
+
+  // تایمر معکوس راند دوئل
+  useEffect(() => {
+    let timer: NodeJS.Timeout;
+    if (isDuelActive && secondsRemaining > 0) {
+      timer = setInterval(() => {
+        setSecondsRemaining((prev) => prev - 1);
+      }, 1000);
+    }
+    return () => clearInterval(timer);
+  }, [isDuelActive, secondsRemaining]);
+
+  // شبیه‌سازی نوسان صدا هنگام فشردن دکمه تلاوت (Hold to Recite)
+  useEffect(() => {
+    let waveInterval: NodeJS.Timeout;
+    if (isReciting) {
+      waveInterval = setInterval(() => {
+        setAudioLevel(Math.floor(Math.random() * 45) + 55);
+      }, 150);
+    } else {
+      setAudioLevel(15);
+    }
+    return () => clearInterval(waveInterval);
+  }, [isReciting]);
+
+  // نوارهای ویژوالایزر امواج صوتی
+  const liveAudioBars = [25, 45, 68, 90, 75, 50, 85, 95, 60, 40, 70, 88, 52, 35, 65, 80, 58, 42, 60, 78, 48, 30];
+
+  return (
+    <div
+      className="min-h-screen bg-[#F5FAFA] text-slate-800 font-sans pb-10 antialiased selection:bg-teal-100 selection:text-teal-900"
+      dir="rtl"
+    >
+      {/* ۱. هدر اختصاصی و فشرده دوئل زنده (Duel Header) */}
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100 px-4 py-2.5 shadow-sm flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <Link
+            href="/competitions"
+            className="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center hover:bg-rose-50 hover:text-rose-600 active:scale-95 transition-all"
+            title="خروج از دوئل"
+          >
+            <X size={18} />
+          </Link>
+          <div className="flex items-center gap-1.5 px-2.5 py-1 bg-rose-50 text-rose-600 rounded-full border border-rose-100">
+            <Radio size={14} className="animate-pulse" />
+            <span className="text-[11px] font-black">دوئل زنده (1v1)</span>
+          </div>
+        </div>
+
+        {/* شمارنده معکوس مرکزی راند */}
+        <div className="flex flex-col items-center">
+          <span className="text-[10px] text-slate-400 font-bold">زمان باقیمانده نوبت تلاوت</span>
+          <div className="flex items-center gap-1 font-mono font-black text-rose-600 text-sm">
+            <span>۰۰:</span>
+            <span>{secondsRemaining < 10 ? `۰${secondsRemaining}` : secondsRemaining}</span>
+          </div>
+        </div>
+
+        {/* تماشاگران آنلاین */}
+        <div className="flex items-center gap-1.5 bg-teal-50/80 text-[#015B66] px-2.5 py-1 rounded-full text-[11px] font-bold border border-teal-100">
+          <Users size={13} className="text-[#028090]" />
+          <span>{liveSpectatorsCount} تماشاگر</span>
+        </div>
+      </header>
+
+      <main className="max-w-md mx-auto px-4 pt-3 space-y-3.5">
+        
+        {/* ۲. کارت مقایسه روبه‌روی متسابقین (Head-to-Head Battle HUD) */}
+        <section className="bg-white rounded-3xl p-4 shadow-[inset_-3px_-3px_6px_rgba(0,0,0,0.02),inset_3px_3px_6px_rgba(255,255,255,0.9),0_8px_20px_rgba(2,128,144,0.06)] border border-teal-50 relative overflow-hidden">
+          {/* نشان VS مرکزی */}
+          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-gradient-to-tr from-[#F45B69] to-[#E04856] text-white flex items-center justify-center font-black text-xs shadow-md shadow-rose-500/30 z-10 border-2 border-white">
+            VS
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            {/* قاری راست (کاربر جاری) */}
+            <div className="flex flex-col items-center text-center p-2 rounded-2xl bg-teal-50/40 border border-teal-100/50">
+              <div className="relative">
+                <div className="w-14 h-14 rounded-full p-0.5 bg-gradient-to-tr from-[#028090] to-emerald-400 shadow-md">
+                  <div className="w-full h-full rounded-full bg-teal-700 text-white flex items-center justify-center font-bold text-base overflow-hidden">
+                    مهدوی
+                  </div>
+                </div>
+                <span className="absolute -bottom-1 -right-1 bg-amber-400 text-amber-950 text-[9px] font-black px-1.5 py-0.2 rounded-full flex items-center gap-0.5 border border-white">
+                  <Flame size={10} /> {reciterUser.streak}
+                </span>
+              </div>
+              <h3 className="text-xs font-black text-slate-900 mt-2">{reciterUser.name}</h3>
+              <p className="text-[10px] text-slate-400">{reciterUser.countryOrCity}</p>
+              
+              <div className="mt-2.5 w-full bg-white rounded-xl p-1.5 border border-teal-100 text-center shadow-xs">
+                <span className="text-[10px] text-slate-400 block font-medium">امتیاز لحظه‌ای</span>
+                <span className="text-base font-black text-[#028090] font-sans">{reciterUser.score}</span>
+              </div>
+            </div>
+
+            {/* قاری چپ (حریف آنلاین) */}
+            <div className="flex flex-col items-center text-center p-2 rounded-2xl bg-slate-50/70 border border-slate-100">
+              <div className="relative">
+                <div className="w-14 h-14 rounded-full p-0.5 bg-gradient-to-tr from-slate-400 to-rose-400 shadow-md">
+                  <div className="w-full h-full rounded-full bg-slate-700 text-white flex items-center justify-center font-bold text-base overflow-hidden">
+                    یوسف
+                  </div>
+                </div>
+                <span className="absolute -bottom-1 -left-1 bg-slate-200 text-slate-700 text-[9px] font-bold px-1.5 py-0.2 rounded-full border border-white">
+                  {reciterOpponent.level.split(' ')[0]}
+                </span>
+              </div>
+              <h3 className="text-xs font-black text-slate-900 mt-2">{reciterOpponent.name}</h3>
+              <p className="text-[10px] text-slate-400">{reciterOpponent.countryOrCity}</p>
+
+              <div className="mt-2.5 w-full bg-white rounded-xl p-1.5 border border-slate-200 text-center shadow-xs">
+                <span className="text-[10px] text-slate-400 block font-medium">امتیاز حریف</span>
+                <span className="text-base font-black text-slate-800 font-sans">{reciterOpponent.score}</span>
+              </div>
+            </div>
+          </div>
+
+          {/* نوار مقایسه زنده پیشرفت دو طرف */}
+          <div className="mt-3 pt-2.5 border-t border-slate-100">
+            <div className="flex justify-between text-[11px] font-bold mb-1">
+              <span className="text-[#028090]">دقت تجوید شما: {reciterUser.accuracy}٪</span>
+              <span className="text-slate-500">دقت حریف: {reciterOpponent.accuracy}٪</span>
+            </div>
+            <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden flex">
+              <div className="bg-[#028090] h-full transition-all duration-500" style={{ width: `${reciterUser.accuracy}%` }} />
+              <div className="bg-[#F45B69] h-full transition-all duration-500" style={{ width: `${100 - reciterUser.accuracy}%` }} />
+            </div>
+          </div>
+        </section>
+
+        {/* ۳. قطعه قرعه و آیه قرآنی مسابقه (Challenge Ayah Box) */}
+        <section className="bg-white rounded-3xl p-4 shadow-sm border border-slate-100 space-y-2.5">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-[#028090]" />
+              <h2 className="text-xs font-black text-slate-900">قرعه راند دوم: سوره مبارکه ابراهیم (آیه ۱)</h2>
+            </div>
+            <span className="text-[10px] bg-teal-50 text-[#015B66] font-bold px-2 py-0.5 rounded-full border border-teal-100">
+              قاعده هدف: اخفاء نون ساکنه
+            </span>
+          </div>
+
+          {/* متن آیه با خط عثمان طه و اعراب‌گذاری کامل */}
+          <div className="p-4 bg-[#F5FAFA] rounded-2xl border border-teal-100/70 text-center">
+            <p className="font-serif text-lg md:text-xl text-slate-900 leading-loose tracking-wide dir-rtl font-medium">
+              «الر ۚ كِتَابٌ أَنزَلْنَاهُ إِلَيْكَ لِتُخْرِجَ النَّاسَ مِنَ الظُّلُمَاتِ إِلَى النُّورِ بِإِذْنِ رَبِّهِمْ إِلَىٰ صِرَاطِ الْعَزِيزِ الْحَمِيدِ»
+            </p>
+            <div className="flex items-center justify-center gap-2 mt-2 text-[10px] text-slate-400">
+              <span>توقف استاندارد بر رؤوس آیات</span>
+              <span>•</span>
+              <span className="text-teal-700 font-semibold">مد لازم حرفی مثقل در «الر»</span>
+            </div>
+          </div>
+
+          {/* استماع تلاوت مرجع استاد منشاوی */}
+          <div className="flex items-center justify-between bg-teal-50/70 p-2.5 rounded-2xl border border-teal-100">
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => setIsPlayingReferenceAudio(!isPlayingReferenceAudio)}
+                className="w-8 h-8 rounded-full bg-[#028090] text-white flex items-center justify-center shadow-sm active:scale-95 transition-transform shrink-0"
+              >
+                {isPlayingReferenceAudio ? <Pause size={14} /> : <Play size={14} className="mr-0.5" />}
+              </button>
+              <div>
+                <p className="text-xs font-bold text-slate-800">استماع تلاوت مرجع (استاد محمدصدیق منشاوی)</p>
+                <p className="text-[10px] text-slate-400">الگوی لحنی و تنفس برای این آیه</p>
+              </div>
+            </div>
+            <span className="text-[10px] font-mono text-[#028090] font-bold bg-white px-2 py-0.5 rounded-lg border border-teal-100">
+              ۰۰:۱۴
+            </span>
+          </div>
+        </section>
+
+        {/* ۴. انتخاب مقام صوتی مورد نظر مسابقه (Maqam Selector) */}
+        <section className="bg-white rounded-3xl p-3.5 shadow-sm border border-slate-100 space-y-2">
+          <div className="flex items-center justify-between text-xs px-1">
+            <span className="font-bold text-slate-800 flex items-center gap-1">
+              <Music size={14} className="text-[#028090]" />
+              انتخاب نغمه/مقام صوتی برای اجرای این بخش:
+            </span>
+            <span className="text-[10px] text-slate-400">ضریب امتیاز لحن: ۱.۲x</span>
+          </div>
+
+          <div className="grid grid-cols-4 gap-2 text-xs">
+            {['بیات', 'صبا', 'رست', 'حجاز'].map((maqam) => (
+              <button
+                key={maqam}
+                onClick={() => setSelectedMaqam(maqam)}
+                className={`py-2 px-1 rounded-2xl font-bold text-center transition-all ${
+                  selectedMaqam === maqam
+                    ? 'bg-[#028090] text-white shadow-md shadow-teal-700/25 ring-2 ring-teal-200'
+                    : 'bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-100'
+                }`}
+              >
+                مقام {maqam}
+              </button>
+            ))}
+          </div>
+        </section>
+
+        {/* ۵. ویژوالایزر زنده صوت و پایش لحظه‌ای هوش مصنوعی (Tajweed AI Pro Engine) */}
+        <section className="bg-white rounded-3xl p-4 shadow-sm border border-slate-100 space-y-3">
+          <div className="flex items-center justify-between text-xs">
+            <div className="flex items-center gap-1.5 text-[#015B66] font-bold">
+              <Sparkles size={15} className="text-[#028090]" />
+              <span>پایش بلادرنگ هوش مصنوعی Tajweed AI:</span>
+            </div>
+            <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-100 flex items-center gap-1">
+              <CheckCircle2 size={12} /> تطبیق مخارج حروف: عالی
+            </span>
+          </div>
+
+          {/* نوسان‌نمای زنده فرکانس صوتی */}
+          <div className="h-16 bg-slate-50 rounded-2xl px-3 py-2 flex items-center justify-between gap-1 border border-slate-100">
+            {liveAudioBars.map((height, idx) => (
+              <div
+                key={idx}
+                className="w-1 rounded-full transition-all duration-150"
+                style={{
+                  height: isReciting ? `${Math.min(height * (audioLevel / 50), 100)}%` : '15%',
+                  backgroundColor: isReciting
+                    ? idx > 14
+                      ? '#F45B69'
+                      : idx > 8
+                      ? '#00A896'
+                      : '#028090'
+                    : '#CBD5E1',
+                }}
+              />
+            ))}
+          </div>
+
+          <div className="flex items-center justify-between text-[11px] text-slate-500 pt-1">
+            <span>فرکانس حنجره: ۲۱۰ Hz</span>
+            <span>انطباق با گام مقام {selectedMaqam}: ۹۱٪</span>
+            <span>نویز محیط: ۱۲ dB (ایده‌آل)</span>
+          </div>
+        </section>
+
+        {/* ۶. بخش ارگونومیک دکمه تعاملی تلاوت (Hold to Recite Action) */}
+        <section className="pt-2 text-center space-y-2">
+          <div className="relative inline-block">
+            {/* هاله پالس نوری فعال هنگام ضبط */}
+            {isReciting && (
+              <div className="absolute inset-0 rounded-full bg-[#028090]/25 animate-ping" />
+            )}
+
+            <button
+              onMouseDown={() => setIsReciting(true)}
+              onMouseUp={() => setIsReciting(false)}
+              onTouchStart={() => setIsReciting(true)}
+              onTouchEnd={() => setIsReciting(false)}
+              className={`w-28 h-28 rounded-full flex flex-col items-center justify-center text-white transition-all transform active:scale-95 shadow-xl select-none ${
+                isReciting
+                  ? 'bg-gradient-to-tr from-[#015B66] to-[#00A896] ring-8 ring-teal-100 scale-105'
+                  : 'bg-gradient-to-tr from-[#F45B69] to-[#E04856] shadow-rose-500/30'
+              }`}
+            >
+              <Mic size={32} className={`mb-1 ${isReciting ? 'animate-bounce' : ''}`} />
+              <span className="text-xs font-black">
+                {isReciting ? 'در حال تلاوت...' : 'نگه دارید و بخوانید'}
+              </span>
+            </button>
+          </div>
+
+          <p className="text-[11px] text-slate-400 font-medium">
+            دکمه میکروفون را فشرده نگه دارید و آیه را با رعایت قواعد تجویدی تلاوت کنید
+          </p>
+        </section>
+
+      </main>
+    </div>
+  );
+}
+```
+
+---
+
+## راهنمای فنی ادغام و استفاده:
+۱. **مدیریت رویدادها:** از استیت‌های استاندارد React (`useState` و `useEffect`) برای شبیه‌سازی دقیق وب‌سوکت، تایمر معکوس و مانیتورینگ صوتی بدون وابستگی سنگین استفاده شده است.
+۲. **تعاملات موبایلی:** هندلرهای `onTouchStart` و `onTouchEnd` علاوه بر ماوس برای تجربه بدون تاخیر در تلفن همراه تعبیه شده‌اند.
+۳. **سیستم رنگ و استایل:** متناسب با پالت کلیمورفیک سامانه منافسه (فیروزه‌ای `#028090` و مرجانی `#F45B69`).
+
+})();
+</script>
+</div>
+<!-- STITCH_THREEJS_END:ANIMATION_41 -->
+</body>
+</html>

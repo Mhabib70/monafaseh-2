@@ -1,0 +1,67 @@
+/* ── منافسه ۲ · دیزاین سیستم Stitch (فیروزه‌ای/مرجانی کلایمورفیک) ── */
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block');
+
+:root {
+  --v2-primary: #006572;
+  --v2-primary-container: #028090;
+  --v2-on-primary: #ffffff;
+  --v2-primary-dim: #77d4e5;
+  --v2-tertiary: #00685c;
+  --v2-tertiary-container: #008375;
+  --v2-tertiary-fixed: #79f7e3;
+  --v2-secondary: #9f4122;
+  --v2-secondary-container: #fd8863;
+  --v2-secondary-fixed: #ffdbd0;
+  --v2-surface: #f5fafa;
+  --v2-surface-low: #eff5f5;
+  --v2-surface-container: #eaefef;
+  --v2-surface-highest: #dee3e3;
+  --v2-on-surface: #171d1d;
+  --v2-on-surface-variant: #3e494b;
+  --v2-outline: #6e797b;
+}
+
+.v2-root {
+  font-family: 'Vazirmatn', 'Outfit', sans-serif;
+  background: var(--v2-surface);
+  color: var(--v2-on-surface);
+  min-height: 100vh;
+}
+
+.ms {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 22px;
+  line-height: 1;
+  display: inline-block;
+  white-space: nowrap;
+  letter-spacing: normal;
+  text-transform: none;
+  direction: ltr;
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  -webkit-font-smoothing: antialiased;
+}
+
+.v2-card {
+  background: #ffffff;
+  border-radius: 1rem;
+  box-shadow: 0 12px 28px -6px rgba(2, 128, 144, 0.08), 0 2px 0 0 rgba(255, 255, 255, 0.9);
+}
+
+.v2-pill {
+  border-radius: 9999px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}

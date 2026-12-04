@@ -1,0 +1,756 @@
+<!DOCTYPE html><html dir="rtl" lang="fa"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_stack" name="shell-type"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;700&amp;family=Outfit:wght@400;500;600;700&amp;family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;font-family:'Vazirmatn',sans-serif;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-tertiary-container": "#f2fffb", "surface-container": "#eaefef", "on-surface": "#171d1d", "on-secondary": "#ffffff", "secondary-fixed-dim": "#ffb59e", "surface-variant": "#dee3e3", "primary": "#006572", "inverse-primary": "#77d4e5", "on-secondary-container": "#722104", "primary-fixed-dim": "#77d4e5", "surface-container-highest": "#dee3e3", "outline-variant": "#bdc8cb", "on-error": "#ffffff", "primary-fixed": "#9eefff", "on-error-container": "#93000a", "on-primary-container": "#f6fdff", "background": "#f5fafa", "tertiary-fixed": "#79f7e3", "surface-dim": "#d6dbdb", "primary-container": "#028090", "error-container": "#ffdad6", "on-tertiary-fixed": "#00201c", "surface-container-high": "#e4e9e9", "outline": "#6e797b", "secondary": "#9f4122", "secondary-container": "#fd8863", "on-primary-fixed-variant": "#004e59", "surface": "#f5fafa", "on-secondary-fixed-variant": "#7f2a0d", "tertiary-fixed-dim": "#59dbc7", "surface-container-low": "#eff5f5", "secondary-fixed": "#ffdbd0", "tertiary-container": "#008375", "surface-bright": "#f5fafa", "tertiary": "#00685c", "on-background": "#171d1d", "surface-tint": "#006876", "error": "#ba1a1a", "inverse-surface": "#2c3132", "inverse-on-surface": "#edf2f2", "on-tertiary": "#ffffff", "on-surface-variant": "#3e494b", "surface-container-lowest": "#ffffff", "on-secondary-fixed": "#3a0b00", "on-tertiary-fixed-variant": "#005047", "on-primary-fixed": "#001f24", "on-primary": "#ffffff" }, borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, spacing: { "space-xs": "0.25rem", "space-md": "1rem", "space-xl": "2.25rem", "gutter-mobile": "0.75rem", "gutter": "1rem", "space-lg": "1.5rem", "margin": "1.25rem", "margin-mobile": "1rem", "space-sm": "0.5rem" }, fontFamily: { "body-md": ["Outfit"], "body-sm": ["Outfit"], "headline-lg": ["Bricolage Grotesque"], "headline-md": ["Bricolage Grotesque"], "body-lg": ["Outfit"], "display-lg-mobile": ["Bricolage Grotesque"], "label-sm": ["Outfit"], "label-lg": ["Outfit"], "label-md": ["Outfit"], "display-lg": ["Bricolage Grotesque"], "headline-sm": ["Bricolage Grotesque"] }, fontSize: { "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }], "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }], "headline-lg": ["28px", { "lineHeight": "36px", "fontWeight": "700" }], "headline-md": ["22px", { "lineHeight": "30px", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }], "display-lg-mobile": ["30px", { "lineHeight": "38px", "fontWeight": "700" }], "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700" }], "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }], "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }], "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-background text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 inset-x-0 z-50 bg-surface/85 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(2,128,144,0.06)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><button aria-label="بازگشت" class="w-11 h-11 rounded-full flex items-center justify-center bg-surface-container-low text-on-surface hover:text-primary transition-colors" onclick="history.back()"><span class="material-symbols-outlined text-[22px]">arrow_forward</span></button><img alt="Monafaseh Quran App Icon" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPxnBIpSJN9WU9vBZ4OMKHVgilzUip__1zooaLIannn-m4oApbq1oGpPkhDNqvR0TOnomINlGBnY8pDwsSSqxANviov1nWk0NqENC8MApxscHap_BxqG01loZ4NjIgrrvWNv9BxxeLFJUNDj2tgqmcDBbS8E6HNdOrlJenRp9kASLwYlC-hbjAuM2VR2MXMRSITxJ389dVaVnmr1IHp8JBPeesf_SP89t0AoKfYjI"><h1 class="font-headline-sm text-headline-sm font-bold text-on-surface tracking-tight">Ayah Memorization Studio</h1></div><div class="flex items-center gap-space-xs"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDdOJsCDZ56ovABH23kLUyLVlmBZxPTNr9jGlU8eJzOWUVLRCR_QQsiDNVhf1LpYO4-K-XytUlUHtbB4fD9BcH0WkfFeRwy7FmXuPJQA1a5-7sXJlW4dCV5R_vEgD4fdYRTPxwKcju-PSCs_1vFAD7CQ8i3_BWA41S6WptIweN_H33PWGKbMMl4KmCVOgWEUr7xV5jzk9oR9qZH6CL9P7i43MkYk1J3TsFgTmN4_4"></div></div></header><main class="flex flex-col relative w-full pt-16 pb-safe bg-background min-h-screen"><div class="flex flex-col w-full pb-8 px-margin gap-space-lg select-none"><!-- Top Navigation & Action Context Header -->
+<div class="flex items-center justify-between pt-space-xs">
+  <div class="flex items-center gap-space-sm">
+    <span class="flex items-center justify-center w-10 h-10 rounded-full bg-primary-fixed/40 text-primary">
+      <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">event_available</span>
+    </span>
+    <div>
+      <h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">رزرو جلسه تخصصی تلاوت</h2>
+      <p class="font-body-sm text-body-sm text-outline">بررسی انفرادی تجوید، صوت، لحن و شبیه‌سازی مسابقات</p>
+    </div>
+  </div>
+  <button aria-label="نشان کردن استاد" class="w-11 h-11 rounded-full bg-surface-container-lowest flex items-center justify-center text-secondary shadow-[0_4px_12px_rgba(2,128,144,0.06)] active:scale-95 transition-all" id="favBtn" onclick="toggleFavorite()">
+    <span class="material-symbols-outlined text-[22px] transition-transform duration-200" id="favIcon" style="font-variation-settings: 'FILL' 1;">favorite</span>
+  </button>
+</div>
+
+<!-- Selected Master Profile Card -->
+<div class="relative w-full rounded-2xl bg-surface-container-lowest p-space-md shadow-[0_10px_24px_-4px_rgba(2,128,144,0.08)] flex flex-col gap-space-sm border border-outline-variant/30">
+  <div class="flex items-center gap-space-md">
+    <div class="relative shrink-0">
+      <div class="w-16 h-16 rounded-2xl overflow-hidden shadow-[0_4px_10px_rgba(0,101,114,0.15)] bg-surface-container ring-2 ring-primary/20">
+        <img class="w-full h-full object-cover" data-alt="Warm and respectful portrait of an Iranian Quran master and judge, Ostad Mehdi Rezaei" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCp4ZEe9z3y2mkvhFQf7yxM6vTIuqwUmjrlAsxf2edwmsGCYB1EgE2mOp8SZ16fhqUECjcgVEUSB55I_RDJyaLC2-uhB8mkWwNjTHRFvxKWjHMffJQOr9X27wlNjTohvhoL-DaEeNdUpdwiLhmG8BuCOAHvJ4k844TsT9VXNyjUs9-naQEjonOH6gTdDOMpSsNOXotNJLQ5tauGTmQkQ2F1i3hUt_ADTaKk-nLaCzc">
+      </div>
+      <span class="absolute -bottom-1 -left-1 flex items-center justify-center w-6 h-6 rounded-full bg-tertiary text-on-tertiary shadow-sm ring-2 ring-surface-container-lowest">
+        <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+      </span>
+    </div>
+    <div class="flex flex-col min-w-0 flex-1">
+      <div class="flex items-center justify-between gap-space-xs">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <h3 class="font-headline-sm text-headline-sm text-on-surface font-bold truncate">استاد مهدی رضایی</h3>
+        </div>
+        <span class="inline-flex items-center gap-0.5 px-space-xs py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed text-label-sm font-label-sm shrink-0 font-bold">
+          <span class="material-symbols-outlined text-[12px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+          ۴.۹
+        </span>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5 mt-1">
+        <span class="px-2 py-0.5 rounded-full bg-primary-fixed/50 text-on-primary-fixed-variant text-[11px] font-medium">
+          داور بین‌المللی سطح الف مسابقات اوقاف
+        </span>
+        <span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant text-[11px]">
+          مکتب منشاوی و مصطفی اسماعیل
+        </span>
+      </div>
+      <div class="flex items-center justify-between mt-1.5 text-outline text-body-sm font-body-sm">
+        <span class="flex items-center gap-1 text-[11px]">
+          <span class="material-symbols-outlined text-[14px] text-primary">reviews</span>
+          ۳۲۰ ارزیابی موفق
+        </span>
+        <span class="flex items-center gap-1 text-[11px] text-tertiary font-medium">
+          <span class="material-symbols-outlined text-[14px]">bolt</span>
+          میانگین پاسخ: کمتر از ۳ ساعت
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Section 1: Session Type Selection -->
+<div class="flex flex-col gap-space-sm">
+  <div class="flex items-center justify-between">
+    <div class="flex items-center gap-1.5">
+      <span class="w-2 h-2 rounded-full bg-primary"></span>
+      <h3 class="font-label-lg text-label-lg text-on-surface font-bold">۱. انتخاب نوع جلسه ارزیابی</h3>
+    </div>
+    <span class="font-body-sm text-body-sm text-primary font-medium">انتخاب یک مورد</span>
+  </div>
+  
+  <div class="flex flex-col gap-2.5" id="sessionTypeContainer">
+    <!-- Type Option 1: Standard (Selected by default) -->
+    <div class="session-card active relative p-space-md rounded-2xl border-2 border-primary bg-primary/5 cursor-pointer transition-all flex items-center justify-between gap-space-sm shadow-[0_4px_12px_rgba(0,101,114,0.08)]" onclick="selectSessionType(this, 'تصحیح قرعه مسابقه و شبیه‌سازی داوری', 49000, '۲۵ دقیقه')">
+      <div class="flex items-start gap-3 min-w-0">
+        <span class="flex items-center justify-center w-9 h-9 rounded-xl bg-primary text-on-primary shrink-0 mt-0.5">
+          <span class="material-symbols-outlined text-[20px]">gavel</span>
+        </span>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-2">
+            <h4 class="font-label-lg text-label-lg font-bold text-on-surface">تصحیح قرعه و شبیه‌سازی داوری</h4>
+            <span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed text-[10px] font-bold">پیشنهادی</span>
+          </div>
+          <p class="font-body-sm text-body-sm text-outline mt-0.5">شبیه‌سازی کامل فرم داوری مسابقات کشوری + بررسی تجوید و وقف و ابتدا</p>
+          <div class="flex items-center gap-3 mt-1 text-[12px] text-on-surface-variant font-medium">
+            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-primary">timer</span>۲۵ دقیقه</span>
+            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-tertiary">description</span>همراه با کارنامه نمره‌گذاری</span>
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-col items-end shrink-0">
+        <span class="font-headline-sm text-headline-sm font-bold text-primary">۴۹,۰۰۰</span>
+        <span class="text-[11px] text-outline">تومان</span>
+      </div>
+    </div>
+
+    <!-- Type Option 2: Extended Coaching -->
+    <div class="session-card relative p-space-md rounded-2xl border border-outline-variant/50 bg-surface-container-lowest cursor-pointer transition-all flex items-center justify-between gap-space-sm hover:border-primary/50" onclick="selectSessionType(this, 'آموزش اختصاصی صوت، لحن و نغمات', 79000, '۴۰ دقیقه')">
+      <div class="flex items-start gap-3 min-w-0">
+        <span class="flex items-center justify-center w-9 h-9 rounded-xl bg-surface-container text-on-surface-variant shrink-0 mt-0.5">
+          <span class="material-symbols-outlined text-[20px]">music_note</span>
+        </span>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-2">
+            <h4 class="font-label-lg text-label-lg font-bold text-on-surface">آموزش اختصاصی صوت، لحن و مقامات</h4>
+          </div>
+          <p class="font-body-sm text-body-sm text-outline mt-0.5">شناسایی پرده‌های صوتی، اصلاح تحریرها و مدولاسیون نغمی روی آیات منتخب</p>
+          <div class="flex items-center gap-3 mt-1 text-[12px] text-on-surface-variant font-medium">
+            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-primary">timer</span>۴۰ دقیقه</span>
+            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-tertiary">graphic_eq</span>تحلیل صوتی دیاگرام</span>
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-col items-end shrink-0">
+        <span class="font-headline-sm text-headline-sm font-bold text-on-surface">۷۹,۰۰۰</span>
+        <span class="text-[11px] text-outline">تومان</span>
+      </div>
+    </div>
+
+    <!-- Type Option 3: Quick Assessment -->
+    <div class="session-card relative p-space-md rounded-2xl border border-outline-variant/50 bg-surface-container-lowest cursor-pointer transition-all flex items-center justify-between gap-space-sm hover:border-primary/50" onclick="selectSessionType(this, 'تعیین سطح و استعدادیابی حفظ و ترتیل', 32000, '۱۵ دقیقه')">
+      <div class="flex items-start gap-3 min-w-0">
+        <span class="flex items-center justify-center w-9 h-9 rounded-xl bg-surface-container text-on-surface-variant shrink-0 mt-0.5">
+          <span class="material-symbols-outlined text-[20px]">psychology_alt</span>
+        </span>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-2">
+            <h4 class="font-label-lg text-label-lg font-bold text-on-surface">تعیین سطح و استعدادیابی صوتی و ترتیل</h4>
+          </div>
+          <p class="font-body-sm text-body-sm text-outline mt-0.5">آزمون پایه تلفظ مخارج حروف، تجوید مقدماتی و تشخیص استعداد لحنی</p>
+          <div class="flex items-center gap-3 mt-1 text-[12px] text-on-surface-variant font-medium">
+            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-primary">timer</span>۱۵ دقیقه</span>
+            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-tertiary">flag</span>نقشه راه یادگیری</span>
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-col items-end shrink-0">
+        <span class="font-headline-sm text-headline-sm font-bold text-on-surface">۳۲,۰۰۰</span>
+        <span class="text-[11px] text-outline">تومان</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Section 2: Date Selection -->
+<div class="flex flex-col gap-space-sm">
+  <div class="flex items-center justify-between">
+    <div class="flex items-center gap-1.5">
+      <span class="w-2 h-2 rounded-full bg-primary"></span>
+      <h3 class="font-label-lg text-label-lg text-on-surface font-bold">۲. تقویم هوشمند روزهای آزاد استاد</h3>
+    </div>
+    <span class="font-body-sm text-body-sm text-primary font-medium">اردیبهشت ۱۴۰۳</span>
+  </div>
+  
+  <!-- Horizontal Scrollable Date Strip with Status Badges -->
+  <div class="flex items-center gap-space-sm overflow-x-auto pb-1 pt-0.5 -mx-margin px-margin scrollbar-none" id="dateSelector">
+    <!-- Date Card 1: Saturday 27 (Full) -->
+    <div class="shrink-0 w-[4.8rem] py-2.5 rounded-2xl flex flex-col items-center gap-1 bg-surface-container-low/70 text-outline opacity-60 cursor-not-allowed select-none border border-outline-variant/30">
+      <span class="font-body-sm text-[11px]">شنبه</span>
+      <span class="font-headline-sm text-headline-sm font-bold">۲۷</span>
+      <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-error-container text-on-error-container font-medium">تکمیل</span>
+    </div>
+    
+    <!-- Date Card 2: Sunday 28 (Active) -->
+    <button class="date-chip active shrink-0 w-[4.8rem] py-2.5 rounded-2xl flex flex-col items-center gap-1 bg-gradient-to-b from-primary-container to-primary text-on-primary shadow-[0_8px_16px_rgba(0,101,114,0.25)] transition-all active:scale-95 ring-2 ring-primary-fixed" onclick="selectDate(this, 'یکشنبه ۲۸ اردیبهشت')">
+      <span class="font-body-sm text-[11px] opacity-90 text-on-primary">یکشنبه</span>
+      <span class="font-headline-sm text-headline-sm font-bold text-on-primary">۲۸</span>
+      <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-bold">۳ سانس آزاد</span>
+    </button>
+    
+    <!-- Date Card 3: Monday 29 -->
+    <button class="date-chip shrink-0 w-[4.8rem] py-2.5 rounded-2xl flex flex-col items-center gap-1 bg-surface-container-lowest text-on-surface shadow-[0_4px_14px_rgba(2,128,144,0.05)] border border-outline-variant/40 transition-all active:scale-95" onclick="selectDate(this, 'دوشنبه ۲۹ اردیبهشت')">
+      <span class="font-body-sm text-[11px] text-outline">دوشنبه</span>
+      <span class="font-headline-sm text-headline-sm font-bold">۲۹</span>
+      <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-medium">۲ سانس آزاد</span>
+    </button>
+    
+    <!-- Date Card 4: Tuesday 30 -->
+    <button class="date-chip shrink-0 w-[4.8rem] py-2.5 rounded-2xl flex flex-col items-center gap-1 bg-surface-container-lowest text-on-surface shadow-[0_4px_14px_rgba(2,128,144,0.05)] border border-outline-variant/40 transition-all active:scale-95" onclick="selectDate(this, 'سه‌شنبه ۳۰ اردیبهشت')">
+      <span class="font-body-sm text-[11px] text-outline">سه‌شنبه</span>
+      <span class="font-headline-sm text-headline-sm font-bold">۳۰</span>
+      <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-medium">تنها ۱ سانس</span>
+    </button>
+    
+    <!-- Date Card 5: Wednesday 31 -->
+    <button class="date-chip shrink-0 w-[4.8rem] py-2.5 rounded-2xl flex flex-col items-center gap-1 bg-surface-container-lowest text-on-surface shadow-[0_4px_14px_rgba(2,128,144,0.05)] border border-outline-variant/40 transition-all active:scale-95" onclick="selectDate(this, 'چهارشنبه ۳۱ اردیبهشت')">
+      <span class="font-body-sm text-[11px] text-outline">چهارشنبه</span>
+      <span class="font-headline-sm text-headline-sm font-bold">۳۱</span>
+      <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-medium">۴ سانس آزاد</span>
+    </button>
+
+    <!-- Date Card 6: Thursday 1 Khordad (Special Discount) -->
+    <button class="date-chip shrink-0 w-[4.8rem] py-2.5 rounded-2xl flex flex-col items-center gap-1 bg-surface-container-lowest text-on-surface shadow-[0_4px_14px_rgba(2,128,144,0.05)] border border-tertiary-container/40 transition-all active:scale-95" onclick="selectDate(this, 'پنج‌شنبه ۱ خرداد')">
+      <span class="font-body-sm text-[11px] text-tertiary font-bold">پنج‌شنبه</span>
+      <span class="font-headline-sm text-headline-sm font-bold text-tertiary">۱</span>
+      <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-tertiary text-on-tertiary font-bold">تخفیف ویژه</span>
+    </button>
+  </div>
+</div>
+
+<!-- Section 3: Time Slot Selection with Labels & Remaining Capacity -->
+<div class="flex flex-col gap-space-sm">
+  <div class="flex items-center justify-between">
+    <div class="flex items-center gap-1.5">
+      <span class="w-2 h-2 rounded-full bg-primary"></span>
+      <h3 class="font-label-lg text-label-lg text-on-surface font-bold">۳. انتخاب سانس برگزاری</h3>
+    </div>
+    <div class="flex items-center gap-2">
+      <span class="text-[11px] px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-medium" id="sessionDurationBadge">مدت: ۲۵ دقیقه</span>
+    </div>
+  </div>
+  
+  <!-- Time Slots Grid -->
+  <div class="grid grid-cols-2 gap-space-sm" id="timeGrid">
+    <!-- Slot 1 (Active) -->
+    <button class="time-chip active flex flex-col items-start gap-1 py-3 px-space-md rounded-2xl bg-gradient-to-r from-primary-container to-primary text-on-primary shadow-[0_6px_14px_rgba(0,101,114,0.22)] active:scale-95 transition-all text-right" onclick="selectTime(this, '۱۰:۰۰ صبح')">
+      <div class="flex items-center justify-between w-full">
+        <span class="flex items-center gap-1 font-label-lg text-label-lg font-bold text-on-primary">
+          <span class="material-symbols-outlined text-[18px]">light_mode</span>
+          ۱۰:۰۰ صبح
+        </span>
+        <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-bold">سانس صبح</span>
+      </div>
+      <span class="text-[11px] opacity-85 text-on-primary">ظرفیت تایید شد</span>
+    </button>
+    
+    <!-- Slot 2 -->
+    <button class="time-chip flex flex-col items-start gap-1 py-3 px-space-md rounded-2xl bg-surface-container-lowest text-on-surface shadow-[0_2px_8px_rgba(2,128,144,0.04)] border border-outline-variant/40 active:scale-95 transition-all text-right" onclick="selectTime(this, '۱۱:۳۰ صبح')">
+      <div class="flex items-center justify-between w-full">
+        <span class="flex items-center gap-1 font-label-lg text-label-lg font-medium">
+          <span class="material-symbols-outlined text-[18px] text-outline">schedule</span>
+          ۱۱:۳۰ صبح
+        </span>
+        <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-surface-container text-outline">سانس صبح</span>
+      </div>
+      <span class="text-[11px] text-tertiary font-medium">۲ ظرفیت خالی</span>
+    </button>
+    
+    <!-- Slot 3 -->
+    <button class="time-chip flex flex-col items-start gap-1 py-3 px-space-md rounded-2xl bg-surface-container-lowest text-on-surface shadow-[0_2px_8px_rgba(2,128,144,0.04)] border border-outline-variant/40 active:scale-95 transition-all text-right" onclick="selectTime(this, '۱۶:۰۰ عصر')">
+      <div class="flex items-center justify-between w-full">
+        <span class="flex items-center gap-1 font-label-lg text-label-lg font-medium">
+          <span class="material-symbols-outlined text-[18px] text-outline">wb_twilight</span>
+          ۱۶:۰۰ عصر
+        </span>
+        <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-surface-container text-outline">سانس عصر</span>
+      </div>
+      <span class="text-[11px] text-secondary font-bold">تنها ۱ ظرفیت باقی‌مانده</span>
+    </button>
+    
+    <!-- Slot 4 -->
+    <button class="time-chip flex flex-col items-start gap-1 py-3 px-space-md rounded-2xl bg-surface-container-lowest text-on-surface shadow-[0_2px_8px_rgba(2,128,144,0.04)] border border-outline-variant/40 active:scale-95 transition-all text-right" onclick="selectTime(this, '۱۷:۳۰ عصر')">
+      <div class="flex items-center justify-between w-full">
+        <span class="flex items-center gap-1 font-label-lg text-label-lg font-medium">
+          <span class="material-symbols-outlined text-[18px] text-outline">schedule</span>
+          ۱۷:۳۰ عصر
+        </span>
+        <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-surface-container text-outline">سانس عصر</span>
+      </div>
+      <span class="text-[11px] text-tertiary font-medium">۳ ظرفیت خالی</span>
+    </button>
+    
+    <!-- Slot 5 -->
+    <button class="time-chip flex flex-col items-start gap-1 py-3 px-space-md rounded-2xl bg-surface-container-lowest text-on-surface shadow-[0_2px_8px_rgba(2,128,144,0.04)] border border-outline-variant/40 active:scale-95 transition-all text-right" onclick="selectTime(this, '۱۹:۰۰ شب')">
+      <div class="flex items-center justify-between w-full">
+        <span class="flex items-center gap-1 font-label-lg text-label-lg font-medium">
+          <span class="material-symbols-outlined text-[18px] text-outline">dark_mode</span>
+          ۱۹:۰۰ شب
+        </span>
+        <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-surface-container text-outline">سانس شب</span>
+      </div>
+      <span class="text-[11px] text-secondary font-bold">تنها ۱ ظرفیت باقی‌مانده</span>
+    </button>
+    
+    <!-- Slot 6 (Disabled / Filled) -->
+    <div class="flex flex-col items-start gap-1 py-3 px-space-md rounded-2xl bg-surface-container-low/60 text-outline border border-outline-variant/30 opacity-60 cursor-not-allowed select-none text-right">
+      <div class="flex items-center justify-between w-full">
+        <span class="flex items-center gap-1 font-label-lg text-label-lg">
+          <span class="material-symbols-outlined text-[18px]">block</span>
+          ۲۰:۳۰ شب
+        </span>
+        <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-error-container text-on-error-container font-medium">تکمیل شده</span>
+      </div>
+      <span class="text-[11px] text-outline">ظرفیت این سانس تکمیل است</span>
+    </div>
+  </div>
+</div>
+
+<!-- Section 4: Quranic Verse & Audio Preparation Details -->
+<div class="flex flex-col gap-space-sm rounded-2xl bg-surface-container-lowest p-space-md border border-outline-variant/40 shadow-sm">
+  <div class="flex items-center justify-between">
+    <div class="flex items-center gap-1.5">
+      <span class="w-2 h-2 rounded-full bg-primary"></span>
+      <h3 class="font-label-lg text-label-lg text-on-surface font-bold">۴. تعیین سوره و آیات جهت آمادگی قبلی استاد</h3>
+    </div>
+    <span class="text-[11px] text-tertiary font-medium bg-tertiary/10 px-2 py-0.5 rounded-full">اختیاری</span>
+  </div>
+  
+  <div class="flex flex-col gap-space-sm pt-1">
+    <!-- Option Switch: Free Lot vs Specific Surah -->
+    <div class="grid grid-cols-2 gap-2 p-1 bg-surface-container rounded-xl text-center text-body-sm font-medium">
+      <button type="button" id="btnModeSpecific" class="py-2 rounded-lg bg-surface-container-lowest text-primary font-bold shadow-sm transition-all" onclick="toggleVerseMode('specific')">
+        تعیین سوره مشخص
+      </button>
+      <button type="button" id="btnModeLot" class="py-2 rounded-lg text-outline transition-all" onclick="toggleVerseMode('lot')">
+        قرعه تصادفی توسط استاد
+      </button>
+    </div>
+
+    <!-- Inputs for Surah & Ayah -->
+    <div id="surahInputSection" class="flex flex-col gap-2.5 transition-all">
+      <div class="grid grid-cols-2 gap-space-sm">
+        <div class="flex flex-col gap-1">
+          <label class="text-[11px] font-medium text-outline">نام سوره مبارکه:</label>
+          <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-surface-container-low border border-outline-variant/40">
+            <span class="material-symbols-outlined text-[18px] text-primary">menu_book</span>
+            <input type="text" id="inputSurahName" value="سوره مبارکه الرحمن" class="bg-transparent w-full text-body-sm font-medium text-on-surface focus:outline-none" placeholder="مثال: الرحمن، کهف..." oninput="updateSurahSummary()">
+          </div>
+        </div>
+        <div class="flex flex-col gap-1">
+          <label class="text-[11px] font-medium text-outline">شماره آیات مورد نظر:</label>
+          <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-surface-container-low border border-outline-variant/40">
+            <span class="material-symbols-outlined text-[18px] text-primary">tag</span>
+            <input type="text" id="inputAyahRange" value="آیات ۱ تا ۲۵" class="bg-transparent w-full text-body-sm font-medium text-on-surface focus:outline-none" placeholder="مثال: ۱ تا ۱۶" oninput="updateSurahSummary()">
+          </div>
+        </div>
+      </div>
+      
+      <!-- File audio upload trigger -->
+      <div class="flex items-center justify-between p-2.5 rounded-xl bg-surface-container-low/70 border border-dashed border-primary/40 cursor-pointer active:scale-[0.99] transition-all" onclick="simulateAudioUpload()">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-primary-fixed/60 text-primary">
+            <span class="material-symbols-outlined text-[18px]">mic</span>
+          </span>
+          <div class="flex flex-col min-w-0">
+            <span class="text-body-sm font-medium text-on-surface truncate" id="audioFileName">پیش‌ارسال نمونه صوت برای استاد (اختیاری)</span>
+            <span class="text-[11px] text-outline">فرمت‌های MP3 و M4A تا سقف ۲۰ مگابایت</span>
+          </div>
+        </div>
+        <button type="button" class="text-label-sm font-label-sm text-primary px-2.5 py-1 rounded-lg bg-surface-container-lowest border border-primary/20 shrink-0">
+          انتخاب فایل
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Section 5: Communication Platform Selection -->
+<div class="flex flex-col gap-space-sm">
+  <div class="flex items-center justify-between">
+    <div class="flex items-center gap-1.5">
+      <span class="w-2 h-2 rounded-full bg-primary"></span>
+      <h3 class="font-label-lg text-label-lg text-on-surface font-bold">۵. بستر برگزاری جلسه ارتباطی</h3>
+    </div>
+  </div>
+  
+  <div class="grid grid-cols-3 gap-2" id="platformContainer">
+    <!-- Platform 1: WebRTC Video (Active) -->
+    <div class="platform-card active flex flex-col items-center justify-center gap-1.5 p-3 rounded-2xl border-2 border-primary bg-primary/5 cursor-pointer text-center transition-all shadow-sm" onclick="selectPlatform(this, 'تماس تصویری امن (WebRTC)', 'videocam')">
+      <span class="material-symbols-outlined text-[24px] text-primary">videocam</span>
+      <span class="text-[12px] font-bold text-on-surface">تماس تصویری</span>
+      <span class="text-[10px] text-primary font-medium bg-primary-fixed px-1.5 py-0.5 rounded-full">کیفیت HD</span>
+    </div>
+    
+    <!-- Platform 2: HQ Voice -->
+    <div class="platform-card flex flex-col items-center justify-center gap-1.5 p-3 rounded-2xl border border-outline-variant/40 bg-surface-container-lowest cursor-pointer text-center transition-all hover:border-primary/50" onclick="selectPlatform(this, 'تماس صوتی دوطرفه HQ', 'call')">
+      <span class="material-symbols-outlined text-[24px] text-outline">call</span>
+      <span class="text-[12px] font-medium text-on-surface">تماس صوتی</span>
+      <span class="text-[10px] text-outline bg-surface-container px-1.5 py-0.5 rounded-full">کم‌مصرف</span>
+    </div>
+    
+    <!-- Platform 3: Offline Assessment -->
+    <div class="platform-card flex flex-col items-center justify-center gap-1.5 p-3 rounded-2xl border border-outline-variant/40 bg-surface-container-lowest cursor-pointer text-center transition-all hover:border-primary/50" onclick="selectPlatform(this, 'ارزیابی آفلاین (ارسال کارنامه صوتی)', 'record_voice_over')">
+      <span class="material-symbols-outlined text-[24px] text-outline">record_voice_over</span>
+      <span class="text-[12px] font-medium text-on-surface">ارزیابی آفلاین</span>
+      <span class="text-[10px] text-outline bg-surface-container px-1.5 py-0.5 rounded-full">تحویل ۲۴ ساعته</span>
+    </div>
+  </div>
+</div>
+
+<!-- Section 6: Transparent Financial Invoice & Discounts -->
+<div class="flex flex-col gap-space-sm rounded-2xl bg-surface-container-low p-space-md border border-outline-variant/30">
+  <div class="flex items-center justify-between pb-1">
+    <div class="flex items-center gap-1.5">
+      <span class="material-symbols-outlined text-primary text-[20px]">receipt_long</span>
+      <h4 class="font-label-lg text-label-lg text-on-surface font-bold">فاکتور شفاف جلسه</h4>
+    </div>
+    <span class="text-label-sm font-label-sm px-2 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-medium">
+      تأیید فوری
+    </span>
+  </div>
+  
+  <div class="flex flex-col gap-2.5 pt-1 border-t border-outline-variant/30 text-body-sm font-body-sm">
+    <div class="flex items-center justify-between">
+      <span class="text-outline">هزینه پایه جلسه (<span id="invoiceSessionName">تصحیح قرعه مسابقه</span>):</span>
+      <span class="font-medium text-on-surface" id="basePriceDisplay">۴۹,۰۰۰ تومان</span>
+    </div>
+    
+    <!-- Coins Discount -->
+    <div class="flex items-center justify-between text-tertiary font-medium">
+      <div class="flex items-center gap-1">
+        <span class="material-symbols-outlined text-[16px]">monetization_on</span>
+        <span>تخفیف ۵٪ سکه‌های تلاوت منافسه (۵۰ سکه):</span>
+      </div>
+      <span id="coinDiscountDisplay">- ۲,۴۵۰ تومان</span>
+    </div>
+    
+    <!-- Promo Code Input -->
+    <div class="flex items-center justify-between gap-2 py-1">
+      <div class="flex items-center gap-1.5 text-outline text-[12px] shrink-0">
+        <span class="material-symbols-outlined text-[16px] text-secondary">loyalty</span>
+        <span>کد تخفیف:</span>
+      </div>
+      <div class="flex items-center gap-1 flex-1 max-w-[200px]">
+        <input type="text" id="couponCode" value="RAMADAN1445" class="w-full text-center px-2 py-1 rounded-lg bg-surface-container-lowest border border-outline-variant/50 text-[12px] font-bold text-secondary uppercase focus:outline-none" placeholder="کد تخفیف">
+        <button type="button" class="px-2 py-1 rounded-lg bg-secondary text-on-secondary text-[11px] font-medium shrink-0" onclick="applyCoupon()">اعمال</button>
+      </div>
+    </div>
+    <div class="flex items-center justify-between text-secondary text-[12px] font-medium" id="couponRow">
+      <span>تخفیف ویژه جام رمضان:</span>
+      <span id="couponDiscountDisplay">- ۵,۰۰۰ تومان</span>
+    </div>
+    
+    <div class="pt-2 border-t border-outline-variant/30 flex items-center justify-between font-bold text-on-surface">
+      <span class="text-body-md">مبلغ نهایی قابل پرداخت:</span>
+      <span class="text-headline-sm text-primary" id="finalTotalDisplay">۴۱,۵۵۰ تومان</span>
+    </div>
+  </div>
+</div>
+
+<!-- Section 7: Live Session Summary Card -->
+<div class="flex flex-col gap-2 rounded-2xl bg-surface-container-lowest p-space-md border border-outline-variant/30 text-body-sm font-body-sm shadow-sm">
+  <div class="flex items-center justify-between text-outline text-[12px]">
+    <span class="font-medium text-on-surface">مشخصات نهایی رزرو</span>
+    <span class="text-tertiary flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">verified</span> استاد تأیید شده</span>
+  </div>
+  <div class="flex flex-col gap-1.5 pt-1 text-[13px]">
+    <div class="flex items-center justify-between">
+      <span class="text-outline">زمان انتخابی:</span>
+      <span class="font-bold text-on-surface" id="summaryDateTime">یکشنبه ۲۸ اردیبهشت - ۱۰:۰۰ صبح</span>
+    </div>
+    <div class="flex items-center justify-between">
+      <span class="text-outline">محتوای تلاوت:</span>
+      <span class="font-medium text-primary" id="summarySurahText">سوره مبارکه الرحمن (آیات ۱ تا ۲۵)</span>
+    </div>
+    <div class="flex items-center justify-between">
+      <span class="text-outline">بستر ارتباطی:</span>
+      <span class="inline-flex items-center gap-1 font-medium text-tertiary" id="summaryPlatformText">
+        <span class="material-symbols-outlined text-[16px]">videocam</span>
+        تماس تصویری امن (WebRTC)
+      </span>
+    </div>
+  </div>
+</div>
+
+<!-- Tactile Bottom Confirm CTA -->
+<div class="flex flex-col gap-2 pt-space-xs">
+  <button class="w-full py-4 px-space-lg rounded-2xl bg-gradient-to-l from-primary to-primary-container text-on-primary font-headline-sm text-headline-sm shadow-[0_6px_0_0_#004e59,0_12px_24px_rgba(2,128,144,0.3)] active:translate-y-1 active:shadow-[0_2px_0_0_#004e59,0_6px_12px_rgba(2,128,144,0.2)] transition-all flex items-center justify-between" onclick="handleConfirmBooking()">
+    <span class="flex items-center gap-space-xs">
+      <span class="material-symbols-outlined text-[24px]">lock</span>
+      <span>تأیید و پرداخت امن شتابی</span>
+    </span>
+    <span class="text-label-lg font-label-lg bg-surface-container-lowest/20 px-3 py-1 rounded-xl text-on-primary font-bold" id="btnPayAmount">
+      ۴۱,۵۵۰ تومان
+    </span>
+  </button>
+  <div class="flex items-center justify-center gap-1.5 text-outline text-center">
+    <span class="material-symbols-outlined text-[16px] text-tertiary">verified_user</span>
+    <span class="font-body-sm text-body-sm">ضمانت ۱۰۰٪ بازگشت وجه در صورت عدم تشکیل یا لغو جلسه</span>
+  </div>
+</div>
+
+<!-- Logic Script Inline -->
+<script>
+  let currentBasePrice = 49000;
+  let currentCouponDiscount = 5000;
+  let selectedDateText = 'یکشنبه ۲۸ اردیبهشت';
+  let selectedTimeText = '۱۰:۰۰ صبح';
+  let selectedTypeName = 'تصحیح قرعه مسابقه و شبیه‌سازی داوری';
+  let selectedPlatformName = 'تماس تصویری امن (WebRTC)';
+  let selectedPlatformIcon = 'videocam';
+  let isLotMode = false;
+
+  function recalculateInvoice() {
+    const coinDiscount = Math.round(currentBasePrice * 0.05);
+    const finalTotal = Math.max(0, currentBasePrice - coinDiscount - currentCouponDiscount);
+    
+    const basePriceEl = document.getElementById('basePriceDisplay');
+    const coinDiscountEl = document.getElementById('coinDiscountDisplay');
+    const finalTotalEl = document.getElementById('finalTotalDisplay');
+    const btnPayAmountEl = document.getElementById('btnPayAmount');
+    
+    if (basePriceEl) basePriceEl.innerText = currentBasePrice.toLocaleString('fa-IR') + ' تومان';
+    if (coinDiscountEl) coinDiscountEl.innerText = '- ' + coinDiscount.toLocaleString('fa-IR') + ' تومان';
+    if (finalTotalEl) finalTotalEl.innerText = finalTotal.toLocaleString('fa-IR') + ' تومان';
+    if (btnPayAmountEl) btnPayAmountEl.innerText = finalTotal.toLocaleString('fa-IR') + ' تومان';
+  }
+
+  function selectSessionType(cardEl, title, price, duration) {
+    document.querySelectorAll('.session-card').forEach(el => {
+      el.className = 'session-card relative p-space-md rounded-2xl border border-outline-variant/50 bg-surface-container-lowest cursor-pointer transition-all flex items-center justify-between gap-space-sm hover:border-primary/50';
+      const iconBox = el.querySelector('span:first-child');
+      if (iconBox) iconBox.className = 'flex items-center justify-center w-9 h-9 rounded-xl bg-surface-container text-on-surface-variant shrink-0 mt-0.5';
+      const priceSpan = el.querySelector('.font-headline-sm');
+      if (priceSpan) priceSpan.className = 'font-headline-sm text-headline-sm font-bold text-on-surface';
+    });
+    
+    cardEl.className = 'session-card active relative p-space-md rounded-2xl border-2 border-primary bg-primary/5 cursor-pointer transition-all flex items-center justify-between gap-space-sm shadow-[0_4px_12px_rgba(0,101,114,0.08)]';
+    const activeIconBox = cardEl.querySelector('span:first-child');
+    if (activeIconBox) activeIconBox.className = 'flex items-center justify-center w-9 h-9 rounded-xl bg-primary text-on-primary shrink-0 mt-0.5';
+    const activePrice = cardEl.querySelector('.font-headline-sm');
+    if (activePrice) activePrice.className = 'font-headline-sm text-headline-sm font-bold text-primary';
+    
+    currentBasePrice = price;
+    selectedTypeName = title;
+    
+    const invoiceTitleEl = document.getElementById('invoiceSessionName');
+    if (invoiceTitleEl) invoiceTitleEl.innerText = title.split(' ')[0] + ' ' + (title.split(' ')[1] || '');
+    const durationBadgeEl = document.getElementById('sessionDurationBadge');
+    if (durationBadgeEl) durationBadgeEl.innerText = 'مدت: ' + duration;
+    
+    recalculateInvoice();
+  }
+
+  function selectDate(element, dateStr) {
+    document.querySelectorAll('.date-chip').forEach(btn => {
+      btn.className = 'date-chip shrink-0 w-[4.8rem] py-2.5 rounded-2xl flex flex-col items-center gap-1 bg-surface-container-lowest text-on-surface shadow-[0_4px_14px_rgba(2,128,144,0.05)] border border-outline-variant/40 transition-all active:scale-95';
+      const dayName = btn.querySelector('span:first-child');
+      const dayNum = btn.querySelector('span:nth-child(2)');
+      if (dayName) dayName.className = 'font-body-sm text-[11px] text-outline';
+      if (dayNum) dayNum.className = 'font-headline-sm text-headline-sm font-bold text-on-surface';
+    });
+
+    element.className = 'date-chip active shrink-0 w-[4.8rem] py-2.5 rounded-2xl flex flex-col items-center gap-1 bg-gradient-to-b from-primary-container to-primary text-on-primary shadow-[0_8px_16px_rgba(0,101,114,0.25)] transition-all active:scale-95 ring-2 ring-primary-fixed';
+    const dayName = element.querySelector('span:first-child');
+    const dayNum = element.querySelector('span:nth-child(2)');
+    if (dayName) dayName.className = 'font-body-sm text-[11px] opacity-90 text-on-primary';
+    if (dayNum) dayNum.className = 'font-headline-sm text-headline-sm font-bold text-on-primary';
+
+    selectedDateText = dateStr;
+    updateSummaryDateTime();
+  }
+
+  function selectTime(element, timeStr) {
+    document.querySelectorAll('.time-chip').forEach(btn => {
+      btn.className = 'time-chip flex flex-col items-start gap-1 py-3 px-space-md rounded-2xl bg-surface-container-lowest text-on-surface shadow-[0_2px_8px_rgba(2,128,144,0.04)] border border-outline-variant/40 active:scale-95 transition-all text-right';
+      const label = btn.querySelector('.font-label-lg');
+      if (label) label.className = 'flex items-center gap-1 font-label-lg text-label-lg font-medium';
+    });
+
+    element.className = 'time-chip active flex flex-col items-start gap-1 py-3 px-space-md rounded-2xl bg-gradient-to-r from-primary-container to-primary text-on-primary shadow-[0_6px_14px_rgba(0,101,114,0.22)] active:scale-95 transition-all text-right';
+    const label = element.querySelector('.font-label-lg');
+    if (label) label.className = 'flex items-center gap-1 font-label-lg text-label-lg font-bold text-on-primary';
+
+    selectedTimeText = timeStr;
+    updateSummaryDateTime();
+  }
+
+  function updateSummaryDateTime() {
+    const summaryEl = document.getElementById('summaryDateTime');
+    if (summaryEl) {
+      summaryEl.innerText = `${selectedDateText} - ${selectedTimeText}`;
+    }
+  }
+
+  function selectPlatform(element, title, iconName) {
+    document.querySelectorAll('.platform-card').forEach(card => {
+      card.className = 'platform-card flex flex-col items-center justify-center gap-1.5 p-3 rounded-2xl border border-outline-variant/40 bg-surface-container-lowest cursor-pointer text-center transition-all hover:border-primary/50';
+      const icon = card.querySelector('.material-symbols-outlined');
+      const text = card.querySelector('.font-bold, .font-medium');
+      if (icon) icon.className = 'material-symbols-outlined text-[24px] text-outline';
+      if (text) text.className = 'text-[12px] font-medium text-on-surface';
+    });
+
+    element.className = 'platform-card active flex flex-col items-center justify-center gap-1.5 p-3 rounded-2xl border-2 border-primary bg-primary/5 cursor-pointer text-center transition-all shadow-sm';
+    const icon = element.querySelector('.material-symbols-outlined');
+    const text = element.querySelector('.font-medium, .font-bold');
+    if (icon) icon.className = 'material-symbols-outlined text-[24px] text-primary';
+    if (text) text.className = 'text-[12px] font-bold text-on-surface';
+
+    selectedPlatformName = title;
+    selectedPlatformIcon = iconName;
+    
+    const summaryPlatEl = document.getElementById('summaryPlatformText');
+    if (summaryPlatEl) {
+      summaryPlatEl.innerHTML = `<span class="material-symbols-outlined text-[16px]">${iconName}</span> ${title}`;
+    }
+  }
+
+  function toggleVerseMode(mode) {
+    const btnSpecific = document.getElementById('btnModeSpecific');
+    const btnLot = document.getElementById('btnModeLot');
+    const surahInputs = document.getElementById('surahInputSection');
+    const summarySurah = document.getElementById('summarySurahText');
+
+    if (mode === 'lot') {
+      isLotMode = true;
+      btnLot.className = 'py-2 rounded-lg bg-surface-container-lowest text-primary font-bold shadow-sm transition-all';
+      btnSpecific.className = 'py-2 rounded-lg text-outline transition-all';
+      if (surahInputs) surahInputs.classList.add('opacity-40', 'pointer-events-none');
+      if (summarySurah) summarySurah.innerText = 'قرعه تصادفی توسط استاد در شروع جلسه';
+    } else {
+      isLotMode = false;
+      btnSpecific.className = 'py-2 rounded-lg bg-surface-container-lowest text-primary font-bold shadow-sm transition-all';
+      btnLot.className = 'py-2 rounded-lg text-outline transition-all';
+      if (surahInputs) surahInputs.classList.remove('opacity-40', 'pointer-events-none');
+      updateSurahSummary();
+    }
+  }
+
+  function updateSurahSummary() {
+    if (isLotMode) return;
+    const surahName = document.getElementById('inputSurahName')?.value || 'سوره مشخص نشده';
+    const ayahRange = document.getElementById('inputAyahRange')?.value || '';
+    const summarySurah = document.getElementById('summarySurahText');
+    if (summarySurah) {
+      summarySurah.innerText = `${surahName} (${ayahRange})`;
+    }
+  }
+
+  function simulateAudioUpload() {
+    const fileNameEl = document.getElementById('audioFileName');
+    if (fileNameEl) {
+      fileNameEl.innerText = 'Recitation_Sample_AlRahman.mp3 (۴.۲ مگابایت)';
+      fileNameEl.classList.add('text-tertiary', 'font-bold');
+    }
+  }
+
+  function applyCoupon() {
+    const codeInput = document.getElementById('couponCode');
+    if (codeInput && codeInput.value.trim().toUpperCase() === 'RAMADAN1445') {
+      currentCouponDiscount = 5000;
+      document.getElementById('couponDiscountDisplay').innerText = '- ۵,۰۰۰ تومان';
+      recalculateInvoice();
+    } else {
+      alert('کد تخفیف معتبر نیست.');
+    }
+  }
+
+  function toggleFavorite() {
+    const icon = document.getElementById('favIcon');
+    if (!icon) return;
+    const isFilled = icon.style.fontVariationSettings.includes("'FILL' 1");
+    if (isFilled) {
+      icon.style.fontVariationSettings = "'FILL' 0";
+      icon.classList.remove('text-secondary');
+      icon.classList.add('text-outline');
+    } else {
+      icon.style.fontVariationSettings = "'FILL' 1";
+      icon.classList.remove('text-outline');
+      icon.classList.add('text-secondary');
+    }
+  }
+
+  function handleConfirmBooking() {
+    const toast = document.createElement('div');
+    toast.className = 'fixed bottom-6 left-4 right-4 z-50 p-4 rounded-2xl bg-primary text-on-primary shadow-2xl flex items-center justify-between transition-all duration-300 transform translate-y-0';
+    toast.innerHTML = `
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-tertiary-fixed">check_circle</span>
+        <span class="font-body-md text-body-md font-medium">درخواست جلسه ثبت شد. در حال اتصال به درگاه شاپرک...</span>
+      </div>
+    `;
+    document.body.appendChild(toast);
+    setTimeout(() => {
+      toast.classList.add('opacity-0', 'translate-y-4');
+      setTimeout(() => toast.remove(), 300);
+    }, 2400);
+  }
+</script></div>
+<script>
+  let selectedDateText = 'یکشنبه ۲۸ اردیبهشت';
+  let selectedTimeText = '۱۰:۰۰ صبح';
+
+  function updateSummary() {
+    const summaryEl = document.getElementById('summaryDateTime');
+    if (summaryEl) {
+      summaryEl.innerText = `${selectedDateText} - ${selectedTimeText}`;
+    }
+  }
+
+  function selectDate(element, dateStr) {
+    document.querySelectorAll('.date-chip').forEach(btn => {
+      btn.className = 'date-chip shrink-0 w-[4.6rem] py-3 rounded-2xl flex flex-col items-center gap-1 bg-surface-container-lowest text-on-surface shadow-[0_4px_14px_rgba(2,128,144,0.05)] transition-all active:scale-95';
+      const dayName = btn.querySelector('span:first-child');
+      const dayNum = btn.querySelector('span:last-child');
+      if (dayName) dayName.className = 'font-body-sm text-body-sm text-outline';
+      if (dayNum) dayNum.className = 'font-headline-sm text-headline-sm font-bold text-on-surface';
+    });
+
+    element.className = 'date-chip active shrink-0 w-[4.6rem] py-3 rounded-2xl flex flex-col items-center gap-1 bg-gradient-to-b from-primary-container to-primary text-on-primary shadow-[0_8px_16px_rgba(0,101,114,0.25)] transition-all active:scale-95 ring-2 ring-primary-fixed';
+    const dayName = element.querySelector('span:first-child');
+    const dayNum = element.querySelector('span:last-child');
+    if (dayName) dayName.className = 'font-body-sm text-body-sm opacity-90 text-on-primary';
+    if (dayNum) dayNum.className = 'font-headline-sm text-headline-sm font-bold text-on-primary';
+
+    selectedDateText = dateStr;
+    updateSummary();
+  }
+
+  function selectTime(element, timeStr) {
+    document.querySelectorAll('.time-chip').forEach(btn => {
+      btn.className = 'time-chip flex items-center justify-center gap-space-xs py-3 px-space-md rounded-2xl bg-surface-container-lowest text-on-surface shadow-[0_2px_8px_rgba(2,128,144,0.04)] active:scale-95 transition-all';
+      const icon = btn.querySelector('.material-symbols-outlined');
+      const text = btn.querySelector('.font-label-lg');
+      if (icon) icon.className = 'material-symbols-outlined text-[18px] text-outline';
+      if (text) text.className = 'font-label-lg text-label-lg text-on-surface';
+    });
+
+    element.className = 'time-chip active flex items-center justify-center gap-space-xs py-3 px-space-md rounded-2xl bg-gradient-to-r from-primary-container to-primary text-on-primary shadow-[0_6px_14px_rgba(0,101,114,0.22)] active:scale-95 transition-all';
+    const icon = element.querySelector('.material-symbols-outlined');
+    const text = element.querySelector('.font-label-lg');
+    if (icon) icon.className = 'material-symbols-outlined text-[18px] text-on-primary';
+    if (text) text.className = 'font-label-lg text-label-lg font-bold text-on-primary';
+
+    selectedTimeText = timeStr;
+    updateSummary();
+  }
+
+  function toggleFavorite() {
+    const icon = document.getElementById('favIcon');
+    if (!icon) return;
+    const isFilled = icon.style.fontVariationSettings.includes("'FILL' 1");
+    if (isFilled) {
+      icon.style.fontVariationSettings = "'FILL' 0";
+      icon.classList.remove('text-secondary');
+      icon.classList.add('text-outline');
+    } else {
+      icon.style.fontVariationSettings = "'FILL' 1";
+      icon.classList.remove('text-outline');
+      icon.classList.add('text-secondary');
+    }
+  }
+
+  function handleConfirmBooking() {
+    const toast = document.createElement('div');
+    toast.className = 'fixed bottom-6 left-4 right-4 z-50 p-4 rounded-2xl bg-primary text-on-primary shadow-2xl flex items-center justify-between transition-all duration-300 transform translate-y-0';
+    toast.innerHTML = `
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-tertiary-fixed">check_circle</span>
+        <span class="font-body-md text-body-md font-medium">جلسه با موفقیت ثبت شد و به درگاه منتقل می‌شوید...</span>
+      </div>
+    `;
+    document.body.appendChild(toast);
+    setTimeout(() => {
+      toast.classList.add('opacity-0', 'translate-y-4');
+      setTimeout(() => toast.remove(), 300);
+    }, 2400);
+  }
+</script></main>
+
+</body></html>
